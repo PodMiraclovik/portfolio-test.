@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Рукописные шрифты — выбор</title>
+<link rel="stylesheet" href="shared/base.css">
+<link rel="stylesheet" href="shared/fonts3.css">
+<style>
+body{background:#f4f4f2;color:#141414;font:15px/1.5 'Inter Tight',sans-serif;padding:3vw}
+h1{font:500 clamp(28px,4vw,52px)/1 'Inter Tight';letter-spacing:-.03em;text-transform:uppercase}
+.lead{max-width:72ch;margin:14px 0 30px}
+.f{display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:center;padding:26px 0;border-top:1px solid #14141422}
+.f .lbl b{display:block;font-size:20px;font-weight:600}
+.f .lbl span{font-size:12px;text-transform:uppercase;color:#8a8a87}
+.f .lbl .lat{color:#e03a2f}
+.demo{display:grid;grid-template-columns:1.1fr 1fr;gap:20px 40px;align-items:end}
+.demo .big{font-size:clamp(54px,7vw,110px);line-height:.95}
+.demo .secs{font-size:clamp(26px,2.6vw,40px);line-height:1.1}
+.demo .pair{grid-column:1/-1;display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.demo .pair .h{font-size:clamp(28px,3vw,46px)}
+.demo .pair p{font-size:14px;max-width:46ch;color:#444}
+.red{background:#e03a2f;color:#141414;padding:0 .15em}
+.note{margin-top:40px;padding:20px;border:2px solid #141414;background:#fff;max-width:80ch}
+.note h2{font:600 20px 'Inter Tight';margin-bottom:8px}
+@media (max-width:760px){.f{grid-template-columns:1fr}.demo{grid-template-columns:1fr}}
+</style></head>
+<body><a class="proto-back" href="index.html">← все варианты</a>
+<h1>Рукописный шрифт для заголовков</h1>
+<p class="lead">Основной текст сайта остаётся сдержанным гротеском. Рукописный шрифт — только для имени, названий разделов и пометок, как в примерах. Каждый шрифт показан на словах сайта. <b>Нужно выбрать 1–2 понравившихся</b> (по номеру). Красным отмечены шрифты без русских букв: их можно брать, только если заголовки будут на английском.</p>
+<div id="list"></div>
+<div class="note">
+  <h2>Вариант лучше любого шрифта</h2>
+  <p>Ни один бесплатный шрифт не повторит её примеры (Tonya Harding, Coathangers, Welcome Back) — там буквы нарисованы рукой. Раз она художница, самое сильное решение: <b>нарисовать заголовки самой</b> — имя, «Кино», «Концепт-арт», «Анимация», «Обо мне», пара пометок (кисть/маркер на бумаге или в Procreate) и прислать PNG на прозрачном фоне. Я вставлю их на сайт картинками. Для остальных надписей (названия проектов, подписи) останется один из шрифтов ниже.</p>
+</div>
+<script>
+const F = [
+  ['Neucha', 'кириллица · аккуратный маркер'],
+  ['Amatic SC', 'кириллица · тонкие высокие буквы (как Coathangers)', 700],
+  ['Stick', 'кириллица · тонкие палочки, скрипучий маркер'],
+  ['Underdog', 'кириллица · неровный рисованный'],
+  ['Rubik Wet Paint', 'кириллица · краска с подтёками'],
+  ['Rubik Distressed', 'кириллица · потёртый штамп'],
+  ['Rubik Dirt', 'кириллица · грязная печать'],
+  ['Rubik Scribble', 'кириллица · штриховка карандашом'],
+  ['Ruslan Display', 'кириллица · узкий плакатный'],
+  ['Shantell Sans', 'кириллица · живой маркер', 500],
+  ['Permanent Marker', 'только латиница · жирный маркер', 400, 1],
+  ['Sedgwick Ave Display', 'только латиница · кисть / граффити', 400, 1],
+  ['Rock Salt', 'только латиница · нервный рукописный', 400, 1]
+];
+document.getElementById('list').innerHTML = F.map(([n, d, w = 400, lat], i) => {
+  const s = `font-family:'${n}';font-weight:${w}`;
+  return `<div class="f"><div class="lbl"><span>${String(i + 1).padStart(2, '0')}</span><b>${n}</b><span class="${lat ? 'lat' : ''}">${d}</span></div>
+  <div class="demo"><div class="big" style="${s}">kurbmar</div>
+  <div class="secs" style="${s}">${lat ? 'Film · Concept art<br>Animation · About' : 'Кино · Концепт-арт<br>Анимация · Обо мне'}</div>
+  <div class="pair"><span class="h" style="${s}">${lat ? 'new <span class="red">work</span>' : 'новые <span class="red">работы</span>'}</span>
+  <p>Так шрифт выглядит рядом с обычным текстом сайта: описание проекта, год, роль и программы.</p></div></div></div>`;
+}).join('');
+</script>
+</body></html>
