@@ -86,14 +86,22 @@
   const lb = document.createElement('div');
   lb.className = 'lb'; lb.hidden = true;
   lb.innerHTML = `<button class="lb-x" aria-label="close">×</button><button class="lb-p" aria-label="prev">‹</button>
-    <div class="lb-stage"></div><button class="lb-n" aria-label="next">›</button><div class="lb-cap"></div>`;
+    <div class="lb-stage"></div><button class="lb-n" aria-label="next">›</button><div class="lb-cap"></div><aside class="lb-info"></aside>`;
   let idx = 0;
+  // список работ для просмотра: вариант может задать свой (r.list), иначе — работы проекта
+  const listOf = r => r && (r.list || (r.proj && r.proj.works));
   function show(i) {
-    const ws = current.proj.works;
+    const ws = listOf(current);
     idx = (i + ws.length) % ws.length;
     const w = ws[idx];
     lb.querySelector('.lb-stage').innerHTML = media(w);
     lb.querySelector('.lb-cap').textContent = `${num(idx)} / ${num(ws.length - 1)} — ${t(w.caption)}`;
+    // информация о работе показывается, только если она заполнена
+    const inf = w.info;
+    lb.classList.toggle('has-info', !!inf);
+    lb.querySelector('.lb-info').innerHTML = inf ? `<h3>${esc(t(inf.title || w.caption))}</h3>
+      ${inf.year ? `<p class="i-meta">${inf.year}${inf.tools ? ' · ' + esc(inf.tools) : ''}</p>` : ''}
+      ${inf.text ? `<p>${esc(t(inf.text))}</p>` : ''}` : '';
     lb.hidden = false;
   }
   const close = () => { lb.hidden = true; };
@@ -113,7 +121,7 @@
     const l = e.target.closest('[data-lang]');
     if (l) { lang = lang === 'en' ? 'ru' : 'en'; localStorage.setItem('lang', lang); render(); return; }
     const m = e.target.closest('[data-lb]');
-    if (m && current.page === 'project') show(+m.dataset.lb);
+    if (m && listOf(current)) show(+m.dataset.lb);
   });
 
   window.APP = { S, t, ui, esc, num, media, langBtn, D, get lang() { return lang; } };

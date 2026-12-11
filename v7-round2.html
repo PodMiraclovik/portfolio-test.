@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Round 2 — kurbmar</title>
+<link rel="stylesheet" href="shared/base.css">
+<style>
+/* ===== Раунд 2: единая стилистика =====
+   Шрифты на весь сайт: Unbounded (заголовки), IBM Plex Mono (меню, подписи), IBM Plex Sans (текст), Caveat (рукописные пометки в журнале).
+   Фон: светлая бумага; в режиме «two» раздел Кино — тёмный. Акцент один на весь сайт. */
+:root{--paper:#f3eee2;--ink:#161616;--night:#0f0e0d;--chalk:#ece6da;--acc:#e0452b;--sheet:#fbfaf6}
+body{--bg:var(--paper);--fg:var(--ink);--line:#16161622;background:var(--bg);color:var(--fg);transition:background .35s,color .35s}
+body.two[data-section=film]{--bg:var(--night);--fg:var(--chalk);--line:#ece6da26}
+h1,h2{font-family:'Unbounded';font-weight:800;letter-spacing:-.03em;line-height:.95}
+.mono,.site-head,.site-foot,.meta,small,.back{font-family:'IBM Plex Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.hand{font-family:'Caveat',cursive;font-weight:700;letter-spacing:0;line-height:.9}
+body[data-section=film] img{filter:grayscale(1) contrast(1.1)}
+
+/* шапка: разделы — просто текст */
+.site-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 4vw}
+.logo{font:800 18px 'Unbounded';text-transform:none;letter-spacing:-.02em}
+.site-head nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.site-head nav a:hover,.site-head nav a.on{color:var(--acc)}
+.lang{border:1px solid currentColor;padding:1px 7px}
+.site-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:30px 4vw;opacity:.6;font-size:11px}
+
+/* ===== главная: лаконичная визитка ===== */
+.card{min-height:calc(100vh - 130px);display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:auto 1fr auto auto;column-gap:6vw;row-gap:3vw;padding:2vw 4vw 2vw}
+.card-top{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between;opacity:.6}
+.name{grid-column:1/-1;align-self:end;font-size:clamp(64px,15vw,250px);margin-left:-.04em}
+.bio{font-size:clamp(16px,1.4vw,19px);line-height:1.55;max-width:44ch;align-self:start}
+.toc{list-style:none;margin:0;padding:0}
+.toc a{display:grid;grid-template-columns:44px 1fr auto;align-items:baseline;padding:14px 0;border-top:1px solid var(--line)}
+.toc li:last-child a{border-bottom:1px solid var(--line)}
+.toc .t{font:800 clamp(22px,2.6vw,36px)/1 'Unbounded';letter-spacing:-.02em;transition:color .2s,transform .2s}
+.toc a:hover .t{color:var(--acc);transform:translateX(8px)}
+.card-bot{grid-column:1/-1;display:flex;gap:22px;flex-wrap:wrap}
+.card-bot a:hover{color:var(--acc)}
+.peek{position:fixed;z-index:20;width:260px;pointer-events:none;opacity:0;transition:opacity .2s;transform:translate(24px,-50%)}
+.peek.on{opacity:1}
+
+/* общие заголовки разделов */
+.sec-head{padding:5vw 4vw 2vw;display:flex;justify-content:space-between;align-items:end;gap:4vw;flex-wrap:wrap}
+.sec-head h1{font-size:clamp(48px,9vw,140px)}
+.sec-head p{max-width:40ch;opacity:.8}
+
+/* ===== КИНО: список проектов широкими кадрами ===== */
+.reels{display:flex;flex-direction:column;gap:4vw;padding:2vw 4vw}
+.reel{position:relative;display:block;overflow:hidden}
+.reel .m{aspect-ratio:2.39/1;overflow:hidden}
+.reel .m img{height:100%;object-fit:cover;transition:transform .7s}
+.reel:hover .m img{transform:scale(1.03)}
+.reel::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 45%,#000b);pointer-events:none}
+.reel-t{position:absolute;z-index:2;left:3%;right:3%;bottom:7%;display:flex;justify-content:space-between;align-items:end;gap:20px;color:#ece6da}
+.reel h2{font-size:clamp(30px,6vw,96px);text-transform:uppercase;letter-spacing:.04em}
+.reel .mono{text-align:right}
+.reel .num{position:absolute;z-index:2;top:5%;left:3%;color:#ece6da}
+
+/* ===== КИНО: проект = журнал (развороты собираются автоматически) ===== */
+.proj-head{padding:4vw 4vw 2vw}
+.proj-head h1{font-size:clamp(44px,8vw,130px);margin:14px 0 10px}
+.proj-head .meta{opacity:.75}
+.mag{display:flex;flex-direction:column;gap:5vw;padding:2vw 4vw 4vw}
+.sp{display:grid;grid-template-columns:1fr 1fr;background:var(--sheet);color:#161616;position:relative;aspect-ratio:16/9;box-shadow:0 24px 60px #0000004d}
+.sp::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:60px;transform:translateX(-50%);background:linear-gradient(90deg,#0000,#00000022,#0000);pointer-events:none;z-index:3}
+.pg{position:relative;padding:3.2vw;min-width:0;overflow:hidden}
+.sp-b .m img{aspect-ratio:4/3;object-fit:cover}
+.folio{position:absolute;bottom:14px;font:11px 'IBM Plex Mono'}
+.pg:nth-child(1) .folio{left:20px}.pg:nth-child(2) .folio{right:20px}
+.full{padding:0}.full .m,.full .m img{height:100%;object-fit:cover}
+.sp-a .txt{display:flex;flex-direction:column;justify-content:center;gap:18px}
+.sp-a .txt h2{font-size:clamp(56px,7vw,120px);transform:rotate(-4deg);margin-left:-.15em;font-family:'Caveat';font-weight:700;letter-spacing:0}
+.sp-a .txt p{columns:2;column-gap:22px;font-size:14px;line-height:1.6}
+.sp-b .pg{display:flex;flex-direction:column;justify-content:center}
+.sp-b .pg:nth-child(2) .m{width:78%;margin-left:auto}
+.sp-b .note{font-size:clamp(28px,3vw,46px);transform:rotate(-5deg);margin:-1.2em 0 0 -.3em;position:relative;z-index:2;color:#161616}
+.sp-c{grid-template-columns:1fr;aspect-ratio:auto}
+.sp-c .m img{aspect-ratio:2.2/1;object-fit:cover}
+.sp-c .note{position:absolute;z-index:2;right:5%;bottom:8%;color:#fff;font-size:clamp(34px,5vw,80px);transform:rotate(-4deg);text-shadow:0 2px 12px #0008}
+.sp-d .sheet{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sp-d .sheet .m img{aspect-ratio:1;object-fit:cover}
+.sp-d .sheet .m:first-child{grid-column:1/-1}
+.sp-d .sheet .m:first-child img{aspect-ratio:16/9}
+.sp-d .txt{display:flex;flex-direction:column;justify-content:end;gap:10px}
+.sp-d .txt .hand{font-size:clamp(30px,3.4vw,54px)}
+.sp-d .txt li{font:12px 'IBM Plex Mono';border-top:1px solid #16161622;padding:6px 0}
+.next-proj{display:block;padding:3vw 4vw 5vw;font:800 clamp(26px,4vw,60px) 'Unbounded';text-align:right}
+.next-proj:hover{color:var(--acc)}
+
+/* ===== КОНЦЕПТ-АРТ: минимализм, вкладки проектов текстом ===== */
+.c-head{padding:5vw 4vw 1.5vw}
+.c-head h1{font-size:clamp(44px,8vw,120px)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:24px;font:12px 'IBM Plex Mono';text-transform:uppercase}
+.tabs a{opacity:.55}.tabs a:hover{opacity:1}
+.tabs a.on{opacity:1;color:var(--acc);text-decoration:underline;text-underline-offset:5px}
+.c-text{max-width:56ch;margin-top:16px;opacity:.8;font-size:15px}
+.c-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));grid-auto-flow:dense;gap:10px;padding:1.5vw 4vw 3vw}
+.c-grid .m{overflow:hidden}
+.c-grid .m img{aspect-ratio:1;object-fit:cover;transition:transform .4s}
+.c-grid .m:hover img{transform:scale(1.04)}
+.c-grid .m:nth-child(7n+1){grid-column:span 2;grid-row:span 2}
+.car{position:relative;padding:1.5vw 0 1vw}
+.car-track{position:relative;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 4vw;scrollbar-width:none;scroll-behavior:smooth}
+.car-track::-webkit-scrollbar{display:none}
+.slide{flex:none;scroll-snap-align:center}
+.slide .m img{height:min(56vh,540px);width:auto;max-width:none}
+.slide .cap{display:block;margin-top:8px}
+.car-btn{position:absolute;top:45%;z-index:3;width:48px;height:48px;border-radius:50%;background:var(--fg);color:var(--bg);font-size:22px}
+.car-prev{left:1.5vw}.car-next{right:1.5vw}
+.car-thumbs{display:flex;gap:6px;padding:10px 4vw 3vw;overflow-x:auto}
+.car-thumbs button{flex:none;opacity:.45;transition:opacity .2s}
+.car-thumbs button:hover,.car-thumbs button.on{opacity:1}
+.car-thumbs img{width:58px;height:58px;object-fit:cover}
+
+/* ===== АНИМАЦИЯ (и общий вид по умолчанию) ===== */
+.projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:3vw;padding:2vw 4vw}
+.proj-card .m{border-radius:20px;overflow:hidden;box-shadow:0 10px 0 #16161612;transition:transform .2s}
+.proj-card:hover .m{transform:translateY(-6px) rotate(-1deg)}
+.proj-card .m img{aspect-ratio:4/3;object-fit:cover}
+.proj-card .n{font:12px 'IBM Plex Mono';color:var(--acc)}
+.proj-card h2{font-size:clamp(24px,2.4vw,36px);margin:14px 0 6px}
+.proj-card .meta,.proj-card small{opacity:.7;display:block}
+.page-project .proj-head .text{max-width:56ch;margin-top:16px;opacity:.8}
+.works{columns:3 300px;column-gap:16px;padding:2vw 4vw}
+.works .m{break-inside:avoid;margin-bottom:16px;border-radius:20px;overflow:hidden;transition:transform .2s}
+.works .m:hover{transform:translateY(-6px) rotate(-1deg)}
+
+/* обо мне */
+.about{padding:5vw 4vw;display:grid;grid-template-columns:1fr 1fr;gap:4vw}
+.about h1{font-size:clamp(48px,9vw,130px);grid-column:1/-1}
+.about .bio{font-size:clamp(18px,1.8vw,24px);line-height:1.5}
+.about .cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.about .cols>div:last-child{grid-column:1/-1}
+.about h3{font:12px 'IBM Plex Mono';text-transform:uppercase;opacity:.6;margin-bottom:8px}
+.about li{padding:3px 0}
+.about a:hover{color:var(--acc)}
+.cv{display:inline-block;margin-top:14px;background:var(--fg);color:var(--bg);padding:9px 16px;font:12px 'IBM Plex Mono';text-transform:uppercase}
+
+/* панель прототипа (на настоящем сайте её не будет) */
+.proto{position:fixed;left:10px;bottom:10px;z-index:90;background:#ffd400;color:#000;font:12px 'IBM Plex Mono';padding:8px 10px;border-radius:12px;box-shadow:0 2px 10px #0004;display:flex;flex-direction:column;gap:6px}
+.proto div{display:flex;gap:6px;align-items:center}
+.proto b{width:68px;font-weight:600}
+.proto button{border:1px solid #000;padding:2px 8px;border-radius:10px}
+.proto button.on{background:#000;color:#ffd400}
+
+@media (max-width:760px){
+  .site-head{flex-direction:column;align-items:flex-start;gap:8px}.site-head nav{gap:14px}
+  .card{grid-template-columns:1fr;min-height:0;row-gap:28px}
+  .peek{display:none}
+  .reel .m{aspect-ratio:4/3}.reel-t{flex-direction:column;align-items:start;gap:6px}.reel .mono{text-align:left}
+  .sp,.sp-c{grid-template-columns:1fr;aspect-ratio:auto}.sp::before{display:none}
+  .pg{padding:20px 20px 40px}.full .m img{aspect-ratio:4/3}
+  .sp-a .txt p{columns:1}
+  .sp-b .pg:nth-child(2) .m{width:100%}
+  .c-grid{grid-template-columns:1fr 1fr}
+  .slide .m img{height:48vh}.car-btn{display:none}
+  .about,.about .cols{grid-template-columns:1fr}
+  .proto{left:auto;right:10px;bottom:52px}
+}
+</style></head>
+<body><div id="app"></div><a class="proto-back" href="index.html">← все варианты</a>
+<div class="proto">
+  <div><b>Фон</b><button data-tone="two">Кино тёмное</button><button data-tone="one">Всё светлое</button></div>
+  <div><b>Концепт</b><button data-view="grid">Сетка</button><button data-view="carousel">Карусель</button></div>
+</div>
+<script src="shared/data.js"></script>
+<script>
+(function () {
+  // --- настройки прототипа: из адреса (?tone=one&view=carousel) или сохранённые ---
+  const q = new URLSearchParams(location.search);
+  const cfg = { tone: q.get('tone') || localStorage.getItem('r2tone') || 'two', view: q.get('view') || localStorage.getItem('r2view') || 'grid' };
+  const applyCfg = () => {
+    document.body.classList.toggle('two', cfg.tone === 'two');
+    document.querySelectorAll('[data-tone]').forEach(b => b.classList.toggle('on', b.dataset.tone === cfg.tone));
+    document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('on', b.dataset.view === cfg.view));
+  };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-tone],[data-view]');
+    if (!b) return;
+    if (b.dataset.tone) { cfg.tone = b.dataset.tone; localStorage.setItem('r2tone', cfg.tone); applyCfg(); }
+    if (b.dataset.view) { cfg.view = b.dataset.view; localStorage.setItem('r2view', cfg.view); applyCfg(); window.dispatchEvent(new HashChangeEvent('hashchange')); }
+  });
+  document.addEventListener('DOMContentLoaded', applyCfg);
+
+  const ru = () => APP.lang === 'ru';
+  const plural = n => ru() ? (n % 10 === 1 && n % 100 !== 11 ? 'проект' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'проекта' : 'проектов') : (n === 1 ? 'project' : 'projects');
+
+  // --- журнал: развороты собираются из работ проекта по очереди шаблонов ---
+  function magazine(r) {
+    const { t, media, num } = APP, p = r.proj, ws = p.works;
+    let i = 0, page = 1;
+    const fig = j => (j < ws.length ? media(ws[j], j) : '');
+    const folio = () => `<span class="folio">${String(page++).padStart(2, '0')}</span>`;
+    const out = [];
+    // разворот A: обложка проекта + текст
+    out.push(`<div class="sp sp-a"><div class="pg full">${fig(0)}${folio()}</div>
+      <div class="pg txt"><span class="mono">${p.year} · ${t(p.role)}</span><h2>${t(p.title)}</h2><p>${t(p.text)} ${t(p.text)}</p>${folio()}</div></div>`);
+    i = 1;
+    const order = ['b', 'c', 'd'];
+    let k = 0;
+    while (i < ws.length) {
+      const type = order[k++ % order.length];
+      const left = ws.length - i;
+      if (type === 'b' && left >= 2) {
+        out.push(`<div class="sp sp-b"><div class="pg">${fig(i)}${folio()}</div>
+          <div class="pg">${fig(i + 1)}<p class="note hand">${t(ws[i + 1].caption)} →</p>${folio()}</div></div>`); i += 2;
+      } else if (type === 'd' && left >= 3) {
+        out.push(`<div class="sp sp-d"><div class="pg"><div class="sheet">${fig(i)}${fig(i + 1)}${fig(i + 2)}</div>${folio()}</div>
+          <div class="pg txt"><p class="hand">${ru() ? 'с площадки' : 'from the set'}</p>
+          <ul>${[i, i + 1, i + 2].map(j => `<li>${num(j)} — ${t(ws[j].caption)}</li>`).join('')}</ul>${folio()}</div></div>`); i += 3;
+      } else {
+        out.push(`<div class="sp sp-c">${fig(i)}<p class="note hand">${t(ws[i].caption)}</p></div>`); i += 1;
+      }
+    }
+    return out.join('');
+  }
+
+  // --- концепт-арт: вкладки проектов + сетка или карусель ---
+  function concept(r) {
+    const { t, media } = APP, s = r.sec, a = r.proj;
+    const list = a ? a.works : s.projects.flatMap(p => p.works);
+    r.list = list; // просмотр листает именно этот набор работ
+    const tabs = `<nav class="tabs"><a href="#/${s.id}" class="${a ? '' : 'on'}">${ru() ? 'Все работы' : 'All works'}</a>
+      ${s.projects.map(p => `<a href="#/${s.id}/${p.id}" class="${a === p ? 'on' : ''}">${t(p.title)}</a>`).join('')}</nav>`;
+    const head = `<section class="c-head"><h1>${t(s.title)}</h1>${tabs}${a ? `<p class="c-text">${a.year} — ${t(a.text)}</p>` : ''}</section>`;
+    if (cfg.view === 'carousel') {
+      return head + `<section class="car"><button class="car-btn car-prev" data-car="-1">←</button>
+        <div class="car-track">${list.map((w, i) => `<div class="slide" id="sl${i}">${media(w, i)}<span class="cap mono">${String(i + 1).padStart(2, '0')} — ${t(w.caption)}</span></div>`).join('')}</div>
+        <button class="car-btn car-next" data-car="1">→</button></section>
+        <div class="car-thumbs">${list.map((w, i) => `<button data-to="${i}"><img src="${w.src || w.poster}" alt=""></button>`).join('')}</div>`;
+    }
+    return head + `<section class="c-grid">${list.map((w, i) => media(w, i)).join('')}</section>`;
+  }
+
+  window.VARIANT = {
+    home: () => {
+      const { S, t, num } = APP;
+      return `<section class="card">
+        <div class="card-top mono"><span>Portfolio — ${new Date().getFullYear()}</span><span>${t(S.artist.roles).join(' / ')}</span></div>
+        <h1 class="name">${S.artist.name}</h1>
+        <p class="bio">${t(S.artist.bio)}</p>
+        <ol class="toc">${S.sections.map((s, i) => `<li><a href="#/${s.id}" data-peek="${i}"><span class="mono">${num(i)}</span>
+          <span class="t">${t(s.title)}</span><span class="mono">${s.projects.length} ${plural(s.projects.length)}</span></a></li>`).join('')}</ol>
+        <div class="card-bot mono">${S.artist.contacts.map(c => `<a href="${c.href}">${c.label} ↗</a>`).join('')}<a href="#/about">${APP.ui('about')} →</a></div>
+      </section><div class="peek"></div>`;
+    },
+    section: r => {
+      const { t, media, num } = APP;
+      if (r.sec.id === 'concept') return concept(r);
+      if (r.sec.id === 'film') return `<section class="sec-head"><h1>${t(r.sec.title)}</h1><p>${t(r.sec.blurb)}</p></section>
+        <section class="reels">${r.sec.projects.map((p, i) => `<a class="reel" href="#/${r.sec.id}/${p.id}">${media(p.cover)}
+          <span class="num mono">${num(i)}</span><div class="reel-t"><h2>${t(p.title)}</h2>
+          <span class="mono">${p.year}<br>${t(p.role)}<br>${p.works.length} ${APP.ui('works')}</span></div></a>`).join('')}</section>`;
+      return `<section class="sec-head"><h1>${t(r.sec.title)}</h1><p>${t(r.sec.blurb)}</p></section>` + APP.D.section(r).replace(/<section class="sec-head">[\s\S]*?<\/section>/, '');
+    },
+    project: r => {
+      const { t } = APP;
+      if (r.sec.id === 'concept') return concept(r);
+      if (r.sec.id === 'film') return `<section class="proj-head"><a class="back" href="#/${r.sec.id}">← ${t(r.sec.title)}</a>
+          <h1>${t(r.proj.title)}</h1><p class="meta">${r.proj.year} · ${t(r.proj.role)} · ${r.proj.works.length} ${APP.ui('works')}</p></section>
+        <section class="mag">${magazine(r)}</section>${APP.D.nextProject(r)}`;
+      return APP.D.project(r);
+    },
+    after: r => {
+      // главная: превью раздела следует за курсором
+      const peek = document.querySelector('.peek');
+      if (peek) document.querySelectorAll('[data-peek]').forEach(a => {
+        a.addEventListener('mouseenter', () => { peek.innerHTML = APP.media(APP.S.sections[+a.dataset.peek].projects[0].cover); peek.classList.add('on'); });
+        a.addEventListener('mousemove', e => { peek.style.left = e.clientX + 'px'; peek.style.top = e.clientY + 'px'; });
+        a.addEventListener('mouseleave', () => peek.classList.remove('on'));
+      });
+      // карусель: стрелки и миниатюры
+      const track = document.querySelector('.car-track');
+      if (track) {
+        document.querySelectorAll('[data-car]').forEach(b => b.addEventListener('click', () => track.scrollBy({ left: +b.dataset.car * track.clientWidth * 0.7 })));
+        const thumbs = [...document.querySelectorAll('[data-to]')];
+        thumbs.forEach(b => b.addEventListener('click', () => {
+          const s = document.getElementById('sl' + b.dataset.to);
+          track.scrollTo({ left: s.offsetLeft - (track.clientWidth - s.offsetWidth) / 2 });
+        }));
+        track.addEventListener('scroll', () => {
+          const mid = track.scrollLeft + track.clientWidth / 2;
+          let best = 0, d = Infinity;
+          track.querySelectorAll('.slide').forEach((s, i) => { const dd = Math.abs(s.offsetLeft + s.offsetWidth / 2 - mid); if (dd < d) { d = dd; best = i; } });
+          thumbs.forEach((b, i) => b.classList.toggle('on', i === best));
+        }, { passive: true });
+        thumbs[0] && thumbs[0].classList.add('on');
+      }
+    }
+  };
+})();
+</script>
+<script src="shared/app.js"></script>
+</body></html>

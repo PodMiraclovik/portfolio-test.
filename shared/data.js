@@ -61,7 +61,13 @@
           caption: { en: `Loop ${i + 1}`, ru: `Цикл ${i + 1}` } };
       }
       return { type: 'image', src: PH(seed * 31 + i, w, h, mode), w, h,
-        caption: { en: `Frame ${String(i + 1).padStart(2, '0')}`, ru: `Кадр ${String(i + 1).padStart(2, '0')}` } };
+        caption: { en: `Frame ${String(i + 1).padStart(2, '0')}`, ru: `Кадр ${String(i + 1).padStart(2, '0')}` },
+        // необязательная информация о работе: если её нет, в просмотре показывается только картинка
+        info: i % 2 ? null : {
+          title: { en: `Work ${String(i + 1).padStart(2, '0')}`, ru: `Работа ${String(i + 1).padStart(2, '0')}` },
+          year: 2025 - (i % 3), tools: ['Photoshop', 'Procreate', 'Blender + Photoshop'][i % 3],
+          text: { en: 'A few lines about the piece: the task, the idea, what was important here. This block appears only if it is filled in.',
+                  ru: 'Пара строк о работе: задача, идея, что здесь было важно. Этот блок появляется, только если он заполнен.' } } };
     });
   }
   function project(id, title, year, role, seed, count, mode, opts) {

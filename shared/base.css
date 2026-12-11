@@ -26,3 +26,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 @media (max-width:640px){.lb{padding:56px 8px}.lb-p,.lb-n{top:auto;bottom:4px}.lb-cap{bottom:60px}}
 .proto-back{position:fixed;right:10px;bottom:10px;z-index:90;font:12px 'IBM Plex Mono',monospace;background:#ffd400;color:#000;padding:6px 10px;border-radius:20px;box-shadow:0 2px 8px #0004}
 h1,h2{overflow-wrap:break-word}
+/* информация о работе в просмотре (если заполнена) */
+.lb-info{display:none}
+.lb.has-info{padding-right:380px}
+.lb.has-info .lb-info{display:block;position:absolute;right:0;top:0;bottom:0;width:340px;background:#141414;color:#eee;padding:70px 28px;overflow:auto;border-left:1px solid #fff2}
+.lb-info h3{font:800 20px/1.2 'Unbounded';margin-bottom:8px}
+.lb-info .i-meta{font:12px 'IBM Plex Mono',monospace;opacity:.65;margin-bottom:16px}
+.lb-info p{font-size:14px;line-height:1.6}
+.lb.has-info .lb-n{right:348px}.lb.has-info .lb-cap{right:340px}
+@media (max-width:760px){.lb.has-info{padding:56px 8px 40vh}.lb.has-info .lb-info{top:auto;left:0;width:auto;height:34vh;padding:18px 20px;border-left:0;border-top:1px solid #fff2}
+.lb.has-info .lb-n{right:8px}.lb.has-info .lb-cap{right:0;bottom:calc(34vh + 8px)}.lb.has-info .lb-p,.lb.has-info .lb-n{bottom:calc(34vh + 4px)}}

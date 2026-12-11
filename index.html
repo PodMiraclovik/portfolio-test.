@@ -19,10 +19,32 @@ h1{font:800 clamp(30px,5vw,60px)/1 'Unbounded';letter-spacing:-.03em}
 .open{display:inline-block;align-self:flex-start;background:#151515;color:#fff;padding:8px 14px;font:600 13px 'IBM Plex Mono'}
 .notes{margin-top:50px;max-width:80ch;font-size:14px}
 .notes h3{font:800 18px 'Unbounded';margin-bottom:10px}
+.r2{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;background:#fff;border:2px solid #151515;padding:20px;margin:24px 0 10px}
+.r2 h2{font:800 22px "Unbounded";margin-bottom:12px}.r2 li{list-style:"— ";margin-left:18px;padding:3px 0;font-size:14px}.r2 p{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+@media (max-width:760px){.r2{grid-template-columns:1fr}}
 .notes li{list-style:'— ';margin-left:18px;padding:3px 0}
 </style></head>
 <body>
-<h1>Портфолио · 6 вариантов</h1>
+<h1>Портфолио · раунд 2</h1>
+<div class="r2">
+  <a class="shot" href="v7-round2.html"><iframe src="v7-round2.html" loading="lazy" tabindex="-1" title="Раунд 2"></iframe></a>
+  <div>
+    <h2>Единая стилистика по правкам</h2>
+    <ul>
+      <li><b>Главная</b> — короткая визитка, разделы просто текстом.</li>
+      <li><b>Кино</b> — проекты широкими кадрами, внутри проекта журнал из разворотов (собирается сам из загруженных картинок).</li>
+      <li><b>Концепт-арт</b> — минимализм, проекты вкладками; сетка или карусель.</li>
+      <li><b>Анимация</b> — как понравилось в варианте 6 «Гибрид».</li>
+      <li>По клику на работу открывается просмотр; если у работы заполнено описание, оно показывается сбоку.</li>
+      <li>Жёлтая панель внизу слева переключает: <b>тёмное кино / всё светлое</b> и <b>сетка / карусель</b>. На настоящем сайте этой панели не будет.</li>
+    </ul>
+    <p>
+      <a class="open" href="v7-round2.html?tone=two&view=grid">Кино тёмное + сетка →</a>
+      <a class="open" href="v7-round2.html?tone=one&view=carousel">Всё светлое + карусель →</a>
+    </p>
+  </div>
+</div>
+<h1 style="margin-top:70px;font-size:28px">Раунд 1 · 6 вариантов</h1>
 <p class="lead">Во всех вариантах одинаковые содержание и структура: <b>Главная → Раздел (Кино / Концепт-арт / Анимация) → Проект-папка → Работы</b>, по клику на работу она открывается на весь экран. Варианты отличаются только оформлением. Картинки — временные заглушки. Переключатель EN/RU в шапке. Каждый вариант можно смотреть с телефона.</p>
 
 <div class="grid" id="grid"></div>
