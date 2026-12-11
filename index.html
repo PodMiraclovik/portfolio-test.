@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Прототипы портфолио — 6 вариантов</title>
+<link rel="stylesheet" href="shared/base.css">
+<style>
+body{background:#f4f2ee;color:#151515;padding:4vw}
+h1{font:800 clamp(30px,5vw,60px)/1 'Unbounded';letter-spacing:-.03em}
+.lead{max-width:70ch;margin:18px 0 40px;font-size:16px}
+.lead b{background:#ffd400;padding:0 4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:28px}
+.card{background:#fff;border:1px solid #0002;display:flex;flex-direction:column}
+.shot{display:block;position:relative;aspect-ratio:16/10;overflow:hidden;background:#000}
+.shot iframe{max-width:none;position:absolute;top:0;left:0;width:400%;height:400%;transform:scale(.25);transform-origin:0 0;border:0;pointer-events:none}
+.body{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.body h2{font:800 20px 'Unbounded'}
+.body h2 span{font:600 12px 'IBM Plex Mono';opacity:.5;margin-right:6px}
+.body p{font-size:14px}
+.fit{font:12px 'IBM Plex Mono';margin-top:auto;padding-top:10px;border-top:1px dashed #0003}
+.open{display:inline-block;align-self:flex-start;background:#151515;color:#fff;padding:8px 14px;font:600 13px 'IBM Plex Mono'}
+.notes{margin-top:50px;max-width:80ch;font-size:14px}
+.notes h3{font:800 18px 'Unbounded';margin-bottom:10px}
+.notes li{list-style:'— ';margin-left:18px;padding:3px 0}
+</style></head>
+<body>
+<h1>Портфолио · 6 вариантов</h1>
+<p class="lead">Во всех вариантах одинаковые содержание и структура: <b>Главная → Раздел (Кино / Концепт-арт / Анимация) → Проект-папка → Работы</b>, по клику на работу она открывается на весь экран. Варианты отличаются только оформлением. Картинки — временные заглушки. Переключатель EN/RU в шапке. Каждый вариант можно смотреть с телефона.</p>
+
+<div class="grid" id="grid"></div>
+
+<div class="notes">
+  <h3>Что проверить в каждом варианте</h3>
+  <ul>
+    <li>Откройте раздел «Анимация» → любой проект: там есть «живые» циклы с меткой LOOP. На настоящем сайте это будут лёгкие MP4-ролики, которые выглядят как GIF.</li>
+    <li>Нажмите на любую работу: откроется просмотр на весь экран, листать можно стрелками ← →.</li>
+    <li>Сожмите окно браузера или откройте с телефона: так будет выглядеть мобильная версия.</li>
+    <li>Можно смешивать: например, главную страницу из одного варианта, а страницы проектов из другого.</li>
+  </ul>
+</div>
+
+<script>
+const V = [
+  ['v1-zine.html', 'Журнал', 'Чёрно-белый журнальный разворот: рукописные заголовки поверх фотографий, колонки текста, «вёрстка» работ разного размера.', 'Подходит всем разделам, особенно кино и иллюстрации'],
+  ['v2-grunge.html', 'Граффити', 'Чёрный фон, заголовки «спреем», огромные цифры. Разделы — большие строки, при наведении всплывает работа.', 'Яркий авторский стиль, кино, стрит-иллюстрация'],
+  ['v3-collage.html', 'Коллаж', 'Цветная рваная бумага на чёрном фоне, буквы-вырезки, работы как наклеенные на скотч фотографии.', 'Концепт-арт, анимация, детская и яркая иллюстрация'],
+  ['v4-archive.html', 'Архив', 'Минимализм: бежевая бумага, моноширинный шрифт, разбросанный нумерованный список проектов, много воздуха. Работам ничего не мешает.', 'Универсальный и самый «профессиональный» для студий'],
+  ['v5-cinema.html', 'Кинотитры', 'Тёмный, широкий кадр 2.39:1, проекты подаются как титры фильма, таймкоды, плёнка с перфорацией.', 'Кино в первую очередь; концепт-арт смотрится как кадры фильма'],
+  ['v6-hybrid.html', 'Гибрид', 'Общий каркас, но у каждого раздела своё оформление: Кино — тёмное кинематографичное, Концепт-арт — цветной коллаж, Анимация — светлое и игривое.', 'Ответ на сомнение «такой стиль больше для кино»: каждый раздел в своём настроении']
+];
+document.getElementById('grid').innerHTML = V.map(([f, n, d, fit], i) => `
+  <div class="card"><a class="shot" href="${f}"><iframe src="${f}" loading="lazy" tabindex="-1" title="${n}"></iframe></a>
+  <div class="body"><h2><span>0${i + 1}</span>${n}</h2><p>${d}</p><p class="fit">Лучше всего для: ${fit}</p>
+  <a class="open" href="${f}">Открыть →</a></div></div>`).join('');
+</script>
+</body></html>

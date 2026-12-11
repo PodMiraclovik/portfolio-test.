@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V1 · Zine — kurbmar</title>
+<link rel="stylesheet" href="shared/base.css">
+<style>
+/* V1 «Журнал»: ч/б журнальный разворот, рукописные заголовки поверх фото */
+body{background:#efede8;color:#111;font-family:'IBM Plex Sans',sans-serif}
+.hand{font-family:'Caveat',cursive;font-weight:700;line-height:.85}
+img{filter:grayscale(1) contrast(1.1)}
+.site-head{display:flex;justify-content:space-between;align-items:center;padding:18px 4vw;border-bottom:2px solid #111;font-family:'Oswald';text-transform:uppercase;letter-spacing:.08em}
+.logo{font:700 34px 'Caveat';text-transform:none;letter-spacing:0}
+.site-head nav{display:flex;gap:22px;align-items:center;font-size:14px}
+.site-head nav a.on{text-decoration:underline 3px;text-underline-offset:6px}
+.lang{border:1.5px solid #111;padding:2px 8px;font-size:12px}
+.site-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:30px 4vw;border-top:2px solid #111;margin-top:80px;font:13px 'Oswald';text-transform:uppercase;letter-spacing:.08em}
+
+.cover{padding:6vw 4vw 3vw;display:grid;grid-template-columns:1fr auto;align-items:end;gap:20px;border-bottom:2px solid #111}
+.cover .issue{grid-column:1/-1;font:300 14px 'Oswald';letter-spacing:.3em;text-transform:uppercase}
+.cover h1{font-size:clamp(90px,19vw,300px);transform:rotate(-3deg);margin-left:-.05em}
+.cover .roles{font:600 18px 'Oswald';text-transform:uppercase;letter-spacing:.12em;text-align:right;max-width:240px}
+
+.spread{display:grid;grid-template-columns:1.4fr 1fr;gap:4vw;padding:6vw 4vw;border-bottom:1px solid #111;align-items:center}
+.spread:nth-child(even) .pic{order:2}
+.spread:nth-child(even) .txt{text-align:right}
+.spread .pic img{aspect-ratio:4/3;object-fit:cover}
+.spread .n{font:600 13px 'IBM Plex Mono'}
+.spread h2{font-size:clamp(70px,10vw,150px);margin:-.2em 0 .1em -.6em;position:relative;transform:rotate(-4deg);text-shadow:0 0 0 #efede8}
+.spread:nth-child(even) h2{margin:-.2em -.6em .1em 0;transform:rotate(3deg)}
+.spread p{max-width:36ch;font-size:15px;column-count:1}
+.spread:nth-child(even) p{margin-left:auto}
+.spread ul{margin-top:18px;font:600 14px 'Oswald';text-transform:uppercase;letter-spacing:.06em}
+.spread ul li::before{content:'— '}
+
+.sec-head,.proj-head{padding:5vw 4vw 2vw;display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:end;border-bottom:2px solid #111}
+.sec-head h1,.proj-head h1{font:700 clamp(70px,12vw,180px)/.85 'Caveat';transform:rotate(-2deg)}
+.sec-head p,.proj-head .text{font-size:15px;columns:2;column-gap:24px}
+.proj-head .back{grid-column:1/-1;font:13px 'Oswald';text-transform:uppercase;letter-spacing:.1em}
+.proj-head .meta{font:600 14px 'Oswald';text-transform:uppercase;letter-spacing:.08em}
+
+.projects{display:grid;grid-template-columns:repeat(6,1fr);gap:3vw;padding:4vw}
+.proj-card{grid-column:span 3;position:relative}
+.proj-card:nth-child(3n+1){grid-column:span 4}.proj-card:nth-child(3n+2){grid-column:span 2;margin-top:12vw}
+.proj-card:nth-child(3n){grid-column:2/span 4}
+.proj-card img{aspect-ratio:4/3;object-fit:cover}
+.proj-card .n{position:absolute;top:-14px;left:-6px;z-index:2;background:#111;color:#efede8;font:600 12px 'IBM Plex Mono';padding:3px 6px}
+.proj-card h2{font:700 clamp(40px,5vw,72px)/.9 'Caveat';margin:-.45em 0 4px 10px;position:relative}
+.proj-card .meta,.proj-card small{font:13px 'Oswald';text-transform:uppercase;letter-spacing:.06em}
+
+.works{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;padding:4vw}
+.works .m{grid-column:span 3}
+.works .m:nth-child(6n+1){grid-column:span 4}.works .m:nth-child(6n+2){grid-column:span 2}
+.works .m:nth-child(6n+5){grid-column:span 6}.works .m:nth-child(6n+6){grid-column:span 2}
+.works .m:nth-child(6n+6)+.m{grid-column:span 4}
+.works .m img{height:100%;aspect-ratio:4/3;object-fit:cover}
+.works .m:nth-child(6n+5) img{aspect-ratio:21/9}
+.next-proj{display:block;padding:2vw 4vw;font:700 clamp(40px,6vw,90px) 'Caveat';text-align:right}
+
+.about{padding:5vw 4vw}
+.about h1{font:700 clamp(70px,12vw,170px)/.85 'Caveat';transform:rotate(-2deg)}
+.about .bio{font-size:clamp(20px,2.4vw,32px);max-width:28ch;margin:30px 0;font-family:'Oswald';font-weight:300}
+.about .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;border-top:2px solid #111;padding-top:20px}
+.about h3{font:700 36px 'Caveat';margin-bottom:8px}
+.about li{border-bottom:1px solid #1113;padding:5px 0}
+.cv{display:inline-block;margin-top:16px;border:2px solid #111;padding:8px 14px;font:600 13px 'Oswald';text-transform:uppercase}
+
+@media (max-width:760px){
+  .site-head{flex-wrap:wrap;gap:6px}.site-head nav{gap:12px;flex-wrap:wrap}
+  .cover,.spread,.sec-head,.proj-head,.about .cols{grid-template-columns:1fr}
+  .cover .roles{text-align:left}
+  .spread:nth-child(even) .pic{order:0}.spread:nth-child(even) .txt{text-align:left}
+  .spread h2,.spread:nth-child(even) h2{margin:-.35em 0 .1em 0}
+  .spread:nth-child(even) p{margin-left:0}
+  .sec-head p,.proj-head .text{columns:1}
+  .projects{grid-template-columns:1fr}.proj-card,.proj-card:nth-child(n){grid-column:auto;margin-top:0}
+  .works{grid-template-columns:1fr 1fr}.works .m,.works .m:nth-child(n){grid-column:span 1}.works .m:nth-child(3n+1){grid-column:span 2}
+}
+</style></head>
+<body><div id="app"></div><a class="proto-back" href="index.html">← все варианты</a>
+<script src="shared/data.js"></script>
+<script>
+window.VARIANT = {
+  home: () => {
+    const { S, t, num, media } = APP;
+    return `<section class="cover"><p class="issue">Portfolio · ${new Date().getFullYear()}</p>
+      <h1 class="hand">${S.artist.name}</h1><p class="roles">${t(S.artist.roles).join(' / ')}</p></section>` +
+      S.sections.map((s, i) => `<a class="spread" href="#/${s.id}"><div class="pic">${media(s.projects[0].cover)}</div>
+        <div class="txt"><span class="n">${num(i)}</span><h2 class="hand">${t(s.title)}</h2><p>${t(s.blurb)}</p>
+        <ul>${s.projects.map(p => `<li>${t(p.title)}</li>`).join('')}</ul></div></a>`).join('');
+  }
+};
+</script>
+<script src="shared/app.js"></script>
+</body></html>

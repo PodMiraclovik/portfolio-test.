@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V3 · Collage — kurbmar</title>
+<link rel="stylesheet" href="shared/base.css">
+<style>
+/* V3 «Коллаж»: чёрный фон, рваная цветная бумага, вырезанные буквы, скотч */
+:root{--y:#f4c430;--r:#e8452c;--b:#3d6cc4;--p:#e86fa8;--g:#2f9e6a;--o:#f08a5d;--v:#7a5cc4}
+body{background:#0d0d0d;color:#fff;overflow-x:hidden}
+.site-head{display:flex;justify-content:space-between;align-items:center;padding:16px 4vw;font:700 22px 'Amatic SC'}
+.logo{font:400 30px 'Rubik Dirt'}
+.site-head nav{display:flex;gap:18px;align-items:center}
+.site-head nav a.on{background:var(--y);color:#000;padding:0 8px;transform:rotate(-3deg);display:inline-block}
+.lang{border:2px dashed #fff;padding:0 8px;font:700 18px 'Amatic SC'}
+.site-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:30px 4vw;font:700 22px 'Amatic SC';border-top:1px solid #fff3;margin-top:60px}
+.site-foot::before{content:'';position:absolute}
+
+/* вырезанные буквы */
+.cut{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:.04em .35em}
+.cut b{display:inline-flex;gap:.04em;font-weight:400}
+.cut i{font:400 1em/1 'Rubik Dirt';font-style:normal;padding:.08em .12em;display:inline-block;color:#fff;
+  clip-path:polygon(4% 0,96% 6%,100% 92%,8% 100%,0 40%);text-shadow:2px 2px 0 #0005}
+
+.hero{position:relative;min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6vw 4vw;text-align:center}
+.hero .burst{position:absolute;inset:6% 12%;z-index:-1}
+.hero .burst span{position:absolute;display:block}
+.b1{left:0;top:5%;width:34%;height:80%;background:var(--y);clip-path:polygon(50% 0,60% 35%,100% 20%,70% 50%,100% 85%,58% 65%,45% 100%,38% 62%,0 70%,28% 45%,5% 15%,40% 30%)}
+.b2{left:28%;top:18%;width:30%;height:62%;background:var(--b);clip-path:polygon(8% 10%,92% 0,100% 70%,78% 100%,10% 88%,0 40%)}
+.b3{left:52%;top:0;width:26%;height:100%;background:var(--r);clip-path:polygon(50% 0,62% 38%,100% 30%,72% 58%,90% 100%,50% 72%,12% 96%,30% 56%,0 30%,40% 36%)}
+.b4{left:68%;top:12%;width:32%;height:70%;background:var(--o);clip-path:polygon(10% 0,90% 8%,100% 60%,85% 100%,20% 92%,0 50%)}
+.hero h1{font-size:clamp(54px,11vw,170px)}
+.hero .roles{margin-top:3vw;font:700 clamp(26px,3vw,42px) 'Amatic SC';background:#0d0d0d;padding:0 14px}
+
+.sections,.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:5vw;padding:5vw}
+.sec-card,.proj-card{position:relative;padding:18px 18px 26px;transform:rotate(var(--rot,-2deg));transition:transform .2s;color:#000}
+.sec-card:hover,.proj-card:hover{transform:rotate(0) scale(1.03)}
+.sec-card::after,.proj-card::after{content:'';position:absolute;top:-12px;left:35%;width:90px;height:26px;background:#fff9;transform:rotate(-6deg)}
+.sec-card .m img,.proj-card .m img{aspect-ratio:1;object-fit:cover}
+.sec-card .n,.proj-card .n{font:400 26px 'Rubik Dirt';position:absolute;right:10px;bottom:6px;opacity:.5}
+.sec-card h2,.proj-card h2{font:400 clamp(34px,3.5vw,52px)/1 'Rubik Dirt';margin-top:12px}
+.sec-card p,.proj-card .meta{font:700 22px/1.1 'Amatic SC'}
+.sec-card small,.proj-card small{font:12px 'IBM Plex Mono'}
+
+.sec-head,.proj-head{padding:5vw 4vw 1vw;text-align:center}
+.sec-head h1,.proj-head h1{font-size:clamp(50px,9vw,130px)}
+.sec-head p,.proj-head .text,.proj-head .meta{font:700 26px/1.2 'Amatic SC';max-width:40ch;margin:16px auto 0}
+.proj-head .back{font:700 24px 'Amatic SC'}
+
+.works{columns:3 280px;column-gap:28px;padding:4vw 5vw}
+.works .m{break-inside:avoid;margin-bottom:34px;background:#fff;padding:10px 10px 30px;transform:rotate(var(--rot,1deg));box-shadow:4px 6px 0 #0006}
+.works .m::before{content:'';position:absolute;top:-10px;left:40%;width:70px;height:22px;background:#f4c430cc;transform:rotate(4deg);z-index:2}
+.works .m .loop-badge{top:18px;left:18px}
+.next-proj{display:block;text-align:center;padding:3vw;font:400 clamp(30px,5vw,64px) 'Rubik Dirt';color:var(--y)}
+
+.about{padding:5vw;display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:start}
+.about h1{font:400 clamp(60px,10vw,140px)/1 'Rubik Dirt';color:var(--p);grid-column:1/-1}
+.about .bio{background:var(--y);color:#000;padding:28px;font:700 clamp(26px,2.6vw,36px)/1.15 'Amatic SC';transform:rotate(-2deg);clip-path:polygon(2% 3%,98% 0,100% 95%,0 100%)}
+.about .cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.about .cols>div{background:#fff;color:#000;padding:18px;transform:rotate(1.5deg)}
+.about .cols>div:nth-child(2){background:var(--b);color:#fff;transform:rotate(-2deg)}
+.about .cols>div:last-child{grid-column:1/-1;background:var(--g);color:#fff;transform:rotate(-1deg)}
+.about h3{font:400 28px 'Rubik Dirt';margin-bottom:6px}
+.about li{font:700 22px/1.2 'Amatic SC'}
+.cv{display:inline-block;margin-top:12px;background:#000;color:#fff;padding:4px 14px;font:700 22px 'Amatic SC'}
+
+@media (max-width:760px){
+  .site-head{flex-wrap:wrap}.site-head nav{flex-wrap:wrap;gap:12px}
+  .sections,.projects,.about,.about .cols{grid-template-columns:1fr}
+  .hero{min-height:55vh}.hero .burst{inset:10% 0}
+}
+</style></head>
+<body><div id="app"></div><a class="proto-back" href="index.html">← все варианты</a>
+<script src="shared/data.js"></script>
+<script>
+(function () {
+  const COL = ['--y', '--r', '--b', '--p', '--g', '--o', '--v'];
+  // буквы-вырезки: каждая буква на своём клочке бумаги своего цвета
+  // буквы группируются по словам, чтобы перенос был только между словами
+  const cut = s => { let i = 0; return `<span class="cut">${s.split(' ').map(w => `<b>${[...w].map(c => { i++;
+    return `<i style="background:var(${COL[(i * 3 + s.length) % COL.length]});transform:rotate(${((i * 37) % 15) - 7}deg)">${c}</i>`; }).join('')}</b>`).join('')}</span>`; };
+  const paint = () => document.querySelectorAll('.sec-card,.proj-card,.works .m').forEach((el, i) => {
+    el.style.setProperty('--rot', `${((i * 53) % 7) - 3}deg`);
+    if (!el.classList.contains('m')) el.style.background = `var(${COL[(i * 2 + 1) % COL.length]})`;
+  });
+  window.VARIANT = {
+    home: () => {
+      const { S, t } = APP;
+      return `<section class="hero"><div class="burst"><span class="b1"></span><span class="b2"></span><span class="b3"></span><span class="b4"></span></div>
+        <h1>${cut(S.artist.name.toUpperCase())}</h1><p class="roles">${t(S.artist.roles).join(' · ')}</p></section>` + APP.D.home().replace(/<section class="hero">[\s\S]*?<\/section>/, '');
+    },
+    section: r => APP.D.section(r).replace(/<h1>(.*?)<\/h1>/, (_, x) => `<h1>${cut(x)}</h1>`),
+    project: r => APP.D.project(r).replace(/<h1>(.*?)<\/h1>/, (_, x) => `<h1>${cut(x)}</h1>`),
+    after: paint
+  };
+})();
+</script>
+<script src="shared/app.js"></script>
+</body></html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V4 · Archive — kurbmar</title>
+<link rel="stylesheet" href="shared/base.css">
+<style>
+/* V4 «Архив»: бежевая бумага, моноширинный шрифт, разбросанный нумерованный список, много воздуха */
+body{background:#f3efe6;color:#1a1a1a;font:13px/1.5 'IBM Plex Mono',monospace;text-transform:uppercase}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E")}
+a.u,.site-head nav a,.lang{color:#b3261e;text-decoration:underline;text-underline-offset:3px}
+.site-head{display:flex;justify-content:space-between;padding:22px 5vw;font-size:12px}
+.site-head nav{display:flex;gap:18px}
+.site-head nav a.on{color:#1a1a1a}
+.site-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:30px 5vw;font-size:10px;opacity:.6}
+h1,h2{font-family:'IBM Plex Sans';font-weight:600;letter-spacing:-.01em}
+
+.intro{text-align:center;padding:6vw 5vw 4vw}
+.intro h1{font-size:clamp(22px,3vw,36px);line-height:1.1}
+.board{display:grid;grid-template-columns:1fr 160px;gap:4vw;padding:0 5vw 6vw;min-height:55vh}
+.scatter{display:grid;grid-template-columns:repeat(6,1fr);row-gap:44px;align-content:start}
+.scatter a{display:block;line-height:1.45;max-width:24ch}
+.scatter a:hover{color:#b3261e}
+.scatter .num{margin-right:14px}
+.scatter .sec{display:block;font-size:10px;opacity:.55;margin-top:2px}
+.thumbs{display:flex;flex-direction:column;gap:10px;position:sticky;top:20px;align-self:start}
+.thumbs .m img{aspect-ratio:1;object-fit:cover;filter:grayscale(1)}
+.thumbs .prev img{filter:none}
+
+.sec-head,.proj-head{padding:5vw 5vw 3vw;display:grid;grid-template-columns:1fr 1fr;gap:4vw}
+.sec-head h1,.proj-head h1{font-size:clamp(28px,4vw,52px);line-height:1}
+.sec-head p,.proj-head .text{text-transform:none;font-family:'IBM Plex Sans';font-size:15px;max-width:52ch}
+.proj-head .back{grid-column:1/-1}
+.proj-head .meta{font-size:12px}
+
+.projects{padding:0 5vw}
+.proj-card{display:grid;grid-template-columns:60px 1fr 1.2fr 120px 80px;gap:20px;align-items:center;padding:14px 0;border-top:1px solid #1a1a1a33}
+.proj-card:last-child{border-bottom:1px solid #1a1a1a33}
+.proj-card .m{grid-column:5;grid-row:1}
+.proj-card .m img{aspect-ratio:1;object-fit:cover;filter:grayscale(1)}
+.proj-card:hover .m img{filter:none}
+.proj-card:hover h2{color:#b3261e}
+.proj-card h2{font-size:18px;grid-column:2;grid-row:1}
+.proj-card .meta{grid-column:3;grid-row:1}
+.proj-card small{grid-column:4;grid-row:1;font-size:11px}
+
+.works{display:grid;grid-template-columns:repeat(2,1fr);gap:5vw 4vw;padding:2vw 5vw;align-items:start}
+.works .m:nth-child(odd){margin-top:0}.works .m:nth-child(even){margin-top:8vw}
+.works .m::after{content:attr(data-cap);display:block;font-size:11px;margin-top:6px}
+.next-proj{display:block;padding:4vw 5vw;color:#b3261e;text-decoration:underline;text-align:right}
+
+.about{padding:5vw;display:grid;grid-template-columns:1fr 1fr;gap:5vw}
+.about h1{font-size:clamp(28px,4vw,52px);grid-column:1/-1}
+.about .bio{text-transform:none;font:15px/1.6 'IBM Plex Sans';max-width:52ch}
+.about .cols{display:grid;grid-template-columns:1fr 1fr;gap:24px 30px}
+.about h3{font-size:24px;font-family:'IBM Plex Sans';margin-bottom:8px}
+.about .cols>div:last-child{grid-column:1/-1}
+.about li{font-size:11px}
+.cv{display:inline-block;margin-top:12px;color:#b3261e;text-decoration:underline}
+
+@media (max-width:760px){
+  .board{grid-template-columns:1fr}.thumbs{flex-direction:row;position:static}.thumbs .m{flex:1}
+  .site-head{flex-direction:column;gap:10px}.site-head nav{flex-wrap:wrap}
+  .scatter{grid-template-columns:1fr;row-gap:22px}
+  .scatter a{grid-column:auto!important}
+  .sec-head,.proj-head,.about,.about .cols{grid-template-columns:1fr}
+  .proj-card{grid-template-columns:30px 1fr 64px;row-gap:2px}
+  .proj-card .m{grid-column:3;grid-row:1/span 3}.proj-card h2{grid-column:2}
+  .proj-card .meta,.proj-card small{grid-column:2;grid-row:auto}
+  .works{grid-template-columns:1fr}.works .m:nth-child(even){margin-top:0}
+}
+</style></head>
+<body><div id="app"></div><a class="proto-back" href="index.html">← все варианты</a>
+<script src="shared/data.js"></script>
+<script>
+(function () {
+  // позиции «разброса» по 6-колоночной сетке
+  const POS = [1, 3, 2, 5, 1, 4, 2, 5, 3, 1, 4, 2];
+  window.VARIANT = {
+    home: () => {
+      const { S, t, num, media, ui } = APP;
+      const all = S.sections.flatMap(s => s.projects.map(p => ({ s, p })));
+      return `<section class="intro"><h1>${APP.lang === 'ru' ? 'Я — ' : "I'm "}${S.artist.name}<br>${t(S.artist.roles).join(' · ')}</h1></section>
+      <section class="board"><div class="scatter">${all.map(({ s, p }, i) => `
+        <a href="#/${s.id}/${p.id}" style="grid-column:${POS[i % POS.length]}/span 2" data-cover="${i}">
+          <span class="num">${i + 1}</span>${t(p.title)} — ${t(p.role)}<br>${p.year}<span class="sec">${t(s.title)}</span></a>`).join('')}</div>
+        <div class="thumbs"><div class="prev">${media(all[0].p.cover)}</div>
+          <a class="u" href="#/about">${ui('about')}</a><a class="u" href="#/about">${ui('contact')}</a></div></section>`;
+    },
+    after: r => {
+      document.querySelectorAll('.works .m').forEach(m => m.dataset.cap = `${APP.num(+m.dataset.lb)} — ${APP.t(r.proj.works[+m.dataset.lb].caption)}`);
+      if (r.page !== 'home') return;
+      const all = APP.S.sections.flatMap(s => s.projects);
+      const prev = document.querySelector('.prev');
+      document.querySelectorAll('[data-cover]').forEach(a => a.addEventListener('mouseenter', () => {
+        prev.innerHTML = APP.media(all[+a.dataset.cover].cover);
+      }));
+    }
+  };
+})();
+</script>
+<script src="shared/app.js"></script>
+</body></html>

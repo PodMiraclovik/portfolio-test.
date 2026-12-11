@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V2 · Grunge — kurbmar</title>
+<link rel="stylesheet" href="shared/base.css">
+<style>
+/* V2 «Граффити»: чёрный фон, маркерные/спрей-заголовки, огромные цифры, пятна краски */
+body{background:#0b0b0b;color:#f2f2f2;overflow-x:hidden}
+body::before{content:'';position:fixed;width:60vw;height:60vw;right:-20vw;top:-15vw;background:radial-gradient(#fff2,#0000 60%);filter:blur(40px);pointer-events:none;z-index:-1}
+.spray{font-family:'Rubik Spray Paint',cursive;font-weight:400}
+.big{font-family:'Unbounded';font-weight:800;letter-spacing:-.04em}
+.site-head{display:flex;justify-content:space-between;align-items:center;padding:16px 4vw;font:600 13px 'Unbounded';text-transform:uppercase;position:sticky;top:0;background:#0b0b0bd9;backdrop-filter:blur(6px);z-index:10}
+.logo{font:400 26px 'Rubik Spray Paint';text-transform:none}
+.site-head nav{display:flex;gap:20px;align-items:center}
+.site-head nav a.on,.site-head nav a:hover{color:#0b0b0b;background:#f2f2f2;padding:2px 6px;margin:-2px -6px}
+.lang{border:1px solid #f2f2f2;padding:2px 8px;font-size:11px}
+.site-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:40px 4vw;font:12px 'IBM Plex Mono';opacity:.7}
+
+.hero{position:relative;padding:8vw 4vw 4vw;text-align:center}
+.hero .yrs{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;font:800 clamp(56px,11vw,170px)/.85 'Unbounded';letter-spacing:-.05em}
+.hero .yrs .spray{font-size:.7em;letter-spacing:0;transform:rotate(-6deg);display:inline-block;-webkit-text-stroke:2px #f2f2f2;color:transparent}
+.hero .tag{font:400 clamp(26px,4vw,54px) 'Rubik Spray Paint';position:absolute;right:6vw;top:3vw;transform:rotate(8deg)}
+.hero .roles{margin-top:30px;font:600 clamp(14px,1.6vw,20px) 'Unbounded';text-transform:uppercase;letter-spacing:.1em}
+.hero .roles span{font-family:'Rubik Spray Paint';font-size:1.5em;text-transform:none}
+
+/* разделы — большие строки, при наведении показывается картинка */
+.rows{border-top:2px solid #f2f2f2;margin-top:4vw}
+.row{display:grid;grid-template-columns:90px 1fr auto;align-items:center;gap:20px;padding:2vw 4vw;border-bottom:2px solid #f2f2f2;position:relative}
+.row .n{font:800 22px 'Unbounded'}
+.row h2{font:400 clamp(48px,9vw,140px)/1 'Rubik Spray Paint'}
+.row small{font:12px 'IBM Plex Mono';text-transform:uppercase;text-align:right}
+.row .m{position:absolute;right:18vw;top:50%;width:26vw;transform:translateY(-50%) rotate(-4deg);opacity:0;transition:.25s;pointer-events:none;z-index:2}
+.row:hover .m{opacity:1;transform:translateY(-50%) rotate(3deg)}
+.row:hover{background:#f2f2f2;color:#0b0b0b}
+
+.sec-head,.proj-head{padding:6vw 4vw 3vw}
+.sec-head h1,.proj-head h1{font:400 clamp(60px,12vw,190px)/.95 'Rubik Spray Paint'}
+.sec-head p,.proj-head .text{max-width:52ch;margin-top:16px;opacity:.8}
+.proj-head .back{font:12px 'IBM Plex Mono';text-transform:uppercase}
+.proj-head .meta{font:600 13px 'Unbounded';text-transform:uppercase;margin-top:10px}
+
+.projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:4vw;padding:2vw 4vw}
+.proj-card{position:relative}
+.proj-card img{aspect-ratio:3/4;object-fit:cover;filter:grayscale(1) contrast(1.3)}
+.proj-card:hover img{filter:none}
+.proj-card .n{position:absolute;top:-.35em;left:-.1em;z-index:2;font:800 90px/1 'Unbounded';color:transparent;-webkit-text-stroke:2px #f2f2f2}
+.proj-card h2{font:400 42px/1 'Rubik Spray Paint';margin-top:12px}
+.proj-card .meta,.proj-card small{font:12px 'IBM Plex Mono';text-transform:uppercase;opacity:.8}
+
+.works{columns:3 320px;column-gap:14px;padding:2vw 4vw}
+.works .m{break-inside:avoid;margin-bottom:14px;outline:2px solid #f2f2f200;transition:.2s}
+.works .m:hover{outline-color:#f2f2f2;outline-offset:4px}
+.next-proj{display:block;padding:4vw;font:400 clamp(40px,7vw,100px) 'Rubik Spray Paint';border-top:2px solid #f2f2f2;margin-top:4vw}
+
+.about{padding:6vw 4vw;display:grid;grid-template-columns:1fr 1fr;gap:4vw}
+.about h1{font:400 clamp(70px,12vw,180px)/.9 'Rubik Spray Paint';grid-column:1/-1}
+.about .bio{font:400 clamp(18px,2vw,26px)/1.4 'IBM Plex Sans'}
+.about .cols{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.about .cols>div:last-child{grid-column:1/-1}
+.about h3{font:400 32px 'Rubik Spray Paint';margin-bottom:8px}
+.about li{font:13px 'IBM Plex Mono';padding:3px 0}
+.about li::before{content:'✕ '}
+.cv{display:inline-block;margin-top:16px;background:#f2f2f2;color:#0b0b0b;padding:10px 16px;font:600 12px 'Unbounded';text-transform:uppercase}
+
+@media (max-width:760px){
+  .site-head{flex-wrap:wrap}.site-head nav{gap:12px;flex-wrap:wrap;font-size:11px}
+  .hero .yrs{flex-direction:column}.hero .yrs .spray{font-size:.55em;margin:14px 0}.hero .tag{position:static;display:block;margin-bottom:10px}
+  .row{grid-template-columns:40px 1fr}.row small{grid-column:2;text-align:left}.row .m{display:none}
+  .about,.about .cols{grid-template-columns:1fr}
+}
+</style></head>
+<body><div id="app"></div><a class="proto-back" href="index.html">← все варианты</a>
+<script src="shared/data.js"></script>
+<script>
+window.VARIANT = {
+  home: () => {
+    const { S, t, num, media, ui } = APP;
+    const y = new Date().getFullYear();
+    return `<section class="hero"><div class="tag">${S.artist.name}</div>
+      <div class="yrs"><span>${y - 3}</span><span class="spray">Portfolio</span><span>${y}</span></div>
+      <p class="roles">${t(S.artist.roles).map(r => `<span>${r}</span>`).join(' & ')}</p></section>
+      <section class="rows">${S.sections.map((s, i) => `<a class="row" href="#/${s.id}"><span class="n">${num(i)}</span>
+        <h2>${t(s.title)}</h2><small>${s.projects.length} ${ui('projects')}</small>${media(s.projects[0].cover)}</a>`).join('')}</section>`;
+  }
+};
+</script>
+<script src="shared/app.js"></script>
+</body></html>
