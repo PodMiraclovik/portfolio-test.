@@ -94,19 +94,33 @@
     const ws = listOf(current);
     idx = (i + ws.length) % ws.length;
     const w = ws[idx];
-    lb.querySelector('.lb-stage').innerHTML = media(w);
+    // наброски к работе (необязательно): миниатюры в боковой панели и/или лента под работой — что видно, решает CSS варианта
+    sk = w.sketches || [];
+    lb.querySelector('.lb-stage').innerHTML = media(w) +
+      (sk.length ? `<div class="lb-below">${sk.map(s => media(s)).join('')}</div>` : '');
+    lb.querySelector('.lb-stage').scrollTop = 0;
     lb.querySelector('.lb-cap').textContent = `${num(idx)} / ${num(ws.length - 1)} — ${t(w.caption)}`;
     // информация о работе показывается, только если она заполнена
     const inf = w.info;
-    lb.classList.toggle('has-info', !!inf);
-    lb.querySelector('.lb-info').innerHTML = inf ? `<h3>${esc(t(inf.title || w.caption))}</h3>
-      ${inf.year ? `<p class="i-meta">${inf.year}${inf.tools ? ' · ' + esc(inf.tools) : ''}</p>` : ''}
-      ${inf.text ? `<p>${esc(t(inf.text))}</p>` : ''}` : '';
+    lb.classList.toggle('has-info', !!inf || sk.length > 0);
+    lb.classList.toggle('has-sk', sk.length > 0);
+    lb.querySelector('.lb-info').innerHTML = (inf ? `<h3>${esc(t(inf.title || w.caption))}</h3>
+      ${inf.year ? `<p class="i-meta">${inf.year}${inf.tools ? `<span class="i-tools"> · ${esc(inf.tools)}</span>` : ''}</p>` : ''}
+      ${inf.text ? `<p>${esc(t(inf.text))}</p>` : ''}` : '') +
+      (sk.length ? `<div class="lb-sk"><button class="on" data-sk="-1">${thumb(w)}</button>${sk.map((s, j) => `<button data-sk="${j}">${thumb(s)}</button>`).join('')}</div>` : '');
     lb.hidden = false;
   }
+  let sk = [];
+  const thumb = w => `<img src="${w.src || w.poster}" alt="">`;
   const close = () => { lb.hidden = true; };
   lb.addEventListener('click', e => {
-    if (e.target.closest('.lb-p')) show(idx - 1);
+    const k = e.target.closest('[data-sk]');
+    if (k) {
+      // миниатюра в панели: показать набросок (или саму работу) на месте главной картинки
+      const ws = listOf(current), j = +k.dataset.sk;
+      lb.querySelector('.lb-stage > .m').outerHTML = media(j < 0 ? ws[idx] : sk[j]);
+      lb.querySelectorAll('[data-sk]').forEach(b => b.classList.toggle('on', b === k));
+    } else if (e.target.closest('.lb-p')) show(idx - 1);
     else if (e.target.closest('.lb-n')) show(idx + 1);
     else if (e.target.closest('.lb-x') || e.target === lb) close();
   });

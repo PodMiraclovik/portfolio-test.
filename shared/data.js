@@ -27,9 +27,12 @@
       else if (k < 0.75) shapes += `<rect x="${x - s / 2}" y="${y - s}" width="${s * 0.6}" height="${s * 2}" fill="${fill()}"/>`;
       else shapes += `<polygon points="${x},${y - s} ${x + s},${y + s} ${x - s},${y + s}" fill="${fill()}"/>`;
     }
+    // режим «набросок»: светлая бумага и контуры вместо заливки
+    const sketch = mode === 'sketch';
+    if (sketch) shapes = shapes.replace(/fill="[^"]*"( opacity="[^"]*")?/g, `fill="none" stroke="#3a3a3a" stroke-width="${Math.max(3, w / 260)}" stroke-linejoin="round"`);
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
-<filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .35"/></feComponentTransfer></filter>
-<rect width="100%" height="100%" fill="${bg}"/>${shapes}<rect width="100%" height="100%" filter="url(#n)"/></svg>`;
+<filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 ${sketch ? '.12' : '.35'}"/></feComponentTransfer></filter>
+<rect width="100%" height="100%" fill="${sketch ? '#f4f3ef' : bg}"/>${shapes}<rect width="100%" height="100%" filter="url(#n)"/></svg>`;
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   }
 
@@ -77,6 +80,7 @@
         ru: 'Короткое описание проекта: что это, что я делала, какие инструменты. Двух-трёх предложений достаточно.' } };
   }
 
+  window.PH = PH; // генератор заглушек доступен вариантам (раунд 4 строит свои проекты концепт-арта)
   window.SITE = {
     artist: {
       name: 'kurbmar',

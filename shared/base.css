@@ -37,3 +37,10 @@ h1,h2{overflow-wrap:break-word}
 .lb.has-info .lb-n{right:348px}.lb.has-info .lb-cap{right:340px}
 @media (max-width:760px){.lb.has-info{padding:56px 8px 40vh}.lb.has-info .lb-info{top:auto;left:0;width:auto;height:34vh;padding:18px 20px;border-left:0;border-top:1px solid #fff2}
 .lb.has-info .lb-n{right:8px}.lb.has-info .lb-cap{right:0;bottom:calc(34vh + 8px)}.lb.has-info .lb-p,.lb.has-info .lb-n{bottom:calc(34vh + 4px)}}
+
+/* наброски к работе в просмотре: по умолчанию — миниатюры в боковой панели */
+.lb-below{display:none}
+.lb-sk{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}
+.lb-sk button{position:static;padding:0;opacity:.55;transition:opacity .2s;font-size:0}
+.lb-sk button.on,.lb-sk button:hover{opacity:1}
+.lb-sk img{width:100%;aspect-ratio:1;object-fit:cover}
