@@ -364,6 +364,19 @@ html[lang=ru] .cp-title,html[lang=ru] .hand-t{font-size:clamp(36px,4.4vw,70px)}
 /* «Selected»: «drag →» тем же рукописным шрифтом, что подписи под карточками (Hand: Rock Salt, кириллица — Amatic SC) */
 .picks-head .scrawl{font-family:'Hand',cursive;font-size:22px;letter-spacing:0;line-height:1.25}
 
+/* главная: без рваной бумаги — прямой переход к тёмной ленте */
+.picks{padding-top:4vw}
+
+/* сетка концепт-арта и анимации: название на каждой плитке всегда (тем же шрифтом, что DRAG) */
+.cg .pn{opacity:1}
+
+/* журнал Art direction: подписи поверх разворотов — её почерком, как название проекта */
+.mag .note,.sp-d .txt .hand{font-family:'KHand','Hand',cursive;letter-spacing:0;line-height:1.1}
+.sp-b .note{font-size:clamp(34px,3.6vw,58px)}
+.sp-c .note{font-size:clamp(40px,4.8vw,80px)}
+.sp-d .txt .hand{font-size:clamp(34px,3.8vw,60px)}
+html[lang=ru] .mag .note,html[lang=ru] .sp-d .txt .hand{font-size:clamp(26px,2.8vw,44px)}
+
 /* стрелка «назад» на странице проекта: была 22×22 px, легко промахнуться — область клика больше */
 .cp-head .back{font-size:30px;padding:12px 28px 12px 0;margin:-12px 0 -2px}
 /* карусель: кнопка гаснет, когда листать в эту сторону некуда */
@@ -578,7 +591,7 @@ html[lang=ru] .cp-title,html[lang=ru] .hand-t{font-size:clamp(36px,4.4vw,70px)}
           <p class="name">${S.artist.name}</p>
           <h1>${L('Artist for film, concept art & animation,', 'Художница кино, концепт-арта и анимации,')}</h1>
           <p class="up">${L('Open for projects worldwide', 'Открыта для проектов по всему миру')}</p></div>
-      </section>${torn([[0, .6], [.45, .38], [.75, .5], [1, .72]], 7, 'home-torn')}
+      </section>
       <section class="picks"><div class="picks-head"><h2>${L('Selected', 'Избранное')}</h2><span class="scrawl">${L('drag →', 'листай →')}</span></div>
         <div class="picks-row">${picks.map(({ s, p }) => `<a class="pk" href="#/${s.id}/${p.id}"><span class="up">${t(s.title)} (${p.year})</span>${APP.media(p.cover)}<h3>${t(p.title)}</h3></a>`).join('')}</div></section>`;
     },
