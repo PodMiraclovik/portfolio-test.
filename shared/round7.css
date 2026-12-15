@@ -1,0 +1,25 @@
+/* ===== Раунд 7: система из двух шрифтов =====
+   1) --fun  — основной, «рисованный от руки»: её почерк (Kurbmar Hand). Всё, что «говорит от её лица»:
+      логотип, имя, заголовки, названия проектов, подписи на картинках, «drag →».
+   2) --txt  — второй, спокойный: Inter Tight. Меню, мелкие подписи, тексты, кнопки.
+   Rock Salt и отдельный Amatic SC больше не нужны. В её алфавите нет цифр, знаков и кириллицы, поэтому в --fun
+   они берутся из Amatic SC (FunFB), увеличенного, чтобы по размеру стоять рядом с её буквами. */
+@font-face{font-family:'KHand';src:url(fonts/kurbmar-hand.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'FunFB';src:url(fonts/f102.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;size-adjust:150%;font-display:swap}
+@font-face{font-family:'FunFB';src:url(fonts/f101.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;size-adjust:150%;font-display:swap}
+:root{--fun:'KHand','FunFB',cursive;--txt:'Inter Tight',sans-serif}
+
+/* всё рукописное — одним шрифтом */
+.home-btn,.intro .name,.hand,.hand-t,.hand-title,.cp-title,.next-proj,.sp-a .txt h2,.pn,.pk h3,.reel h2,.proj-card h2,
+.picks-head .scrawl,.scrawl,.mag .note,.note,.sp-d .txt .hand,.idx .t{font-family:var(--fun);font-weight:400;letter-spacing:0;text-transform:none}
+.home-btn,.intro .name{text-transform:uppercase}
+
+/* размеры под её шрифт (он крупный и узкий по сравнению с Rock Salt) */
+.pk h3{font-size:clamp(30px,2.6vw,42px);line-height:1.1}
+.reel h2{font-size:clamp(40px,5.4vw,84px);line-height:1.05}
+.pn{font-size:clamp(24px,2.3vw,36px);line-height:1.1}
+.picks-head .scrawl{font-size:clamp(26px,2.4vw,36px);line-height:1}
+.mag .note{line-height:1.05}
+html[lang=ru] .reel h2{font-size:clamp(32px,4.4vw,66px)}
+html[lang=ru] .pk h3{font-size:clamp(26px,2.2vw,36px)}
+html[lang=ru] .pn{font-size:clamp(20px,2vw,30px)}

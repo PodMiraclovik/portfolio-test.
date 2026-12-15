@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Round 7 A — kurbmar</title>
+<link rel="stylesheet" href="shared/base.css">
+<style>
+/* ===== Раунд 3 =====
+   Шрифт: Inter Tight (сдержанный гротеск) на всё; рукописные пометки — Neucha / Amatic SC.
+   Фон: белый/светло-серый + тёмные блоки (раздел Кино, полоса «Избранное», подвал). Акцент — красный. */
+:root{--white:#f4f4f2;--ink:#141414;--grey:#9a9a97;--night:#121212;--chalk:#ecebe7;--acc:#e03a2f;--sheet:#fff}
+body{--bg:var(--white);--fg:var(--ink);--line:#14141420;background:var(--bg);color:var(--fg);font:400 15px/1.5 'Inter Tight',sans-serif;transition:background .35s,color .35s}
+body[data-section=film]{--bg:var(--night);--fg:var(--chalk);--line:#ecebe724}
+h1,h2,h3{font-family:'Inter Tight';font-weight:500;letter-spacing:-.025em;line-height:1}
+.up,.site-head,.meta,small,.back,.mono{font:500 12px/1.35 'Inter Tight';text-transform:uppercase;letter-spacing:.01em}
+.hand{font-family:'Neucha',cursive;font-weight:400;letter-spacing:0;line-height:.95}
+.scrawl{font-family:'Amatic SC',cursive;font-weight:400;letter-spacing:.02em;line-height:.9}
+body[data-section=film] .mag img,body[data-section=film] .reel img{filter:grayscale(1) contrast(1.08)}
+
+/* шапка */
+.site-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:22px 3vw;text-transform:none;font-size:14px;font-weight:400}
+.logo{display:flex;gap:22px;font-size:14px;line-height:1.2}
+.logo b{font-weight:600}
+.logo{visibility:hidden} /* логотип убран по правкам; домой ведёт имя в подвале */
+.logo i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border:1px solid currentColor;border-radius:50%;font-size:11px;margin-left:4px}
+.site-head nav{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.site-head nav a:hover,.site-head nav a.on{color:var(--acc)}
+.lang{border:1px solid currentColor;border-radius:20px;padding:0 9px;font-size:12px}
+.site-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:26px 3vw;background:var(--night);color:var(--chalk);font-size:12px}
+.site-foot a:hover{color:var(--acc)}
+
+/* ===== главная ===== */
+.hero{position:relative;min-height:calc(100vh - 66px);display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:auto 1fr auto;column-gap:1.6vw;padding:1vw 3vw 2.4vw}
+.pick{grid-column:1/span 3;grid-row:1}
+.pick .prev{width:100%;max-width:240px;aspect-ratio:4/3;overflow:hidden;background:#ddd}
+.pick .prev img{width:100%;height:100%;object-fit:cover}
+.pick ul{margin-top:18px}
+.pick a{display:block;font-size:clamp(20px,1.7vw,26px);line-height:1.2;color:var(--grey);transition:color .2s}
+.pick a.on,.pick a:hover{color:var(--ink)}
+.pick a small{font-size:11px;margin-left:6px;vertical-align:top;color:var(--grey)}
+.intro{grid-column:1/span 7;grid-row:3;align-self:end}
+.intro .name{font-size:clamp(60px,7vw,110px);margin:4px 0 0;transform:rotate(-2deg);transform-origin:left}
+.intro h1{font-size:clamp(24px,2.7vw,42px);text-transform:uppercase;letter-spacing:-.035em;line-height:.98}
+.intro .up{margin-top:10px;color:var(--grey)}
+.collage{grid-column:8/span 5;grid-row:2/span 2;align-self:end;position:relative;height:min(46vh,420px)}
+.collage .ph{position:absolute;background:#fff;padding:8px;box-shadow:0 10px 30px #0000001f}
+.collage .ph img{display:block;width:100%;aspect-ratio:var(--ar,4/3);object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.collage .p1{right:0;bottom:0;width:72%;--ar:16/10}
+.collage .p2{left:0;top:0;width:44%;--ar:3/4;transform:rotate(-3deg)}
+.collage .p2::after{content:'';position:absolute;top:-12px;left:30%;width:90px;height:26px;background:#d9cfb9cc;transform:rotate(4deg)}
+.collage .dot{position:absolute;width:clamp(60px,7vw,110px);aspect-ratio:1;border-radius:50%;background:var(--acc);left:30%;top:40%;z-index:2}
+.collage .note{position:absolute;right:0;top:-14%;font-size:clamp(34px,3.6vw,58px);transform:rotate(-6deg);color:var(--ink)}
+.hero-foot{grid-column:8/span 5;grid-row:3;display:none}
+
+/* тёмная полоса «Избранное» (горизонтальная лента) */
+.picks{background:var(--night);color:var(--chalk);padding:4vw 0 3vw}
+.picks-head{display:flex;justify-content:space-between;align-items:end;padding:0 3vw 2vw}
+.picks-head h2{font-size:clamp(26px,3vw,44px);text-transform:uppercase}
+.picks-head .scrawl{font-size:clamp(28px,2.6vw,40px);color:var(--chalk)}
+.picks-row{display:flex;gap:2.4vw;overflow-x:auto;padding:0 3vw;scrollbar-width:none;align-items:end}
+.picks-row::-webkit-scrollbar{display:none}
+.pk{flex:none;width:clamp(220px,24vw,360px)}
+.pk:nth-child(odd){margin-bottom:5vw}
+.pk .up{display:block;margin-bottom:8px;color:#bdbcb6}
+.pk .m img{aspect-ratio:4/5;object-fit:cover;filter:grayscale(1);transition:filter .3s}
+.pk:hover .m img{filter:none}
+.pk h3{font-size:18px;margin-top:10px}
+
+/* общие заголовки разделов */
+.sec-head{padding:4vw 3vw 2vw;display:flex;justify-content:space-between;align-items:end;gap:4vw;flex-wrap:wrap}
+.sec-head h1{font-size:clamp(34px,4.6vw,68px);text-transform:uppercase;letter-spacing:-.035em}
+.sec-head p{max-width:42ch;opacity:.75}
+
+/* ===== КИНО ===== */
+.reels{display:flex;flex-direction:column;gap:3vw;padding:1vw 3vw 3vw}
+.reel{position:relative;display:block;overflow:hidden}
+.reel .m{aspect-ratio:2.39/1;overflow:hidden}
+.reel .m img{height:100%;object-fit:cover;transition:transform .7s}
+.reel:hover .m img{transform:scale(1.03)}
+.reel::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 50%,#000a);pointer-events:none}
+.reel-t{position:absolute;z-index:2;left:2.4%;right:2.4%;bottom:6%;display:flex;justify-content:space-between;align-items:end;gap:20px;color:#ecebe7}
+.reel h2{font-size:clamp(26px,4vw,58px);text-transform:uppercase;letter-spacing:-.03em}
+.reel .up{text-align:right}
+.reel .num{position:absolute;z-index:2;top:5%;left:2.4%;color:#ecebe7}
+
+/* журнал */
+.proj-head{padding:3vw 3vw 2vw}
+.proj-head h1{font-size:clamp(34px,4.6vw,68px);text-transform:uppercase;letter-spacing:-.035em;margin:12px 0 8px}
+.proj-head .meta{opacity:.7}
+.mag{display:flex;flex-direction:column;gap:4vw;padding:1vw 3vw 3vw}
+.sp{display:grid;grid-template-columns:1fr 1fr;background:var(--sheet);color:#141414;position:relative;aspect-ratio:16/9;box-shadow:0 24px 60px #0000004d}
+.sp::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:60px;transform:translateX(-50%);background:linear-gradient(90deg,#0000,#0000001c,#0000);pointer-events:none;z-index:3}
+.pg{position:relative;padding:3vw;min-width:0;overflow:hidden}
+.folio{position:absolute;bottom:14px;font-size:11px}
+.pg:nth-child(1) .folio{left:20px}.pg:nth-child(2) .folio{right:20px}
+.full{padding:0}.full .m,.full .m img{height:100%;object-fit:cover}
+.sp-a .txt{display:flex;flex-direction:column;justify-content:center;gap:16px}
+.sp-a .txt h2{font-size:clamp(48px,5.6vw,96px);transform:rotate(-4deg);margin-left:-.1em}
+.sp-a .txt p{columns:2;column-gap:22px;font-size:14px;line-height:1.6}
+.sp-b .pg{display:flex;flex-direction:column;justify-content:center}
+.sp-b .m img{aspect-ratio:4/3;object-fit:cover}
+.sp-b .pg:nth-child(2) .m{width:78%;margin-left:auto}
+.sp-b .note{font-size:clamp(26px,2.8vw,44px);transform:rotate(-5deg);margin:-1.1em 0 0 -.2em;position:relative;z-index:2}
+.sp-c{grid-template-columns:1fr;aspect-ratio:auto}
+.sp-c .m img{aspect-ratio:2.2/1;object-fit:cover}
+.sp-c .note{position:absolute;z-index:2;right:5%;bottom:8%;color:#fff;font-size:clamp(32px,4.6vw,76px);transform:rotate(-4deg);text-shadow:0 2px 12px #0008}
+.sp-d .sheet{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sp-d .sheet .m img{aspect-ratio:1;object-fit:cover}
+.sp-d .sheet .m:first-child{grid-column:1/-1}
+.sp-d .sheet .m:first-child img{aspect-ratio:16/9}
+.sp-d .txt{display:flex;flex-direction:column;justify-content:end;gap:10px}
+.sp-d .txt .hand{font-size:clamp(28px,3vw,48px)}
+.sp-d .txt li{font-size:12px;border-top:1px solid #14141420;padding:6px 0}
+.next-proj{display:block;padding:2vw 3vw 4vw;font-size:clamp(22px,2.6vw,38px);font-weight:500;text-transform:uppercase;letter-spacing:-.03em;text-align:right}
+.next-proj:hover{color:var(--acc)}
+
+/* ===== КОНЦЕПТ-АРТ ===== */
+.c-head{padding:4vw 3vw 1vw}
+.c-head h1{font-size:clamp(34px,4.6vw,68px);text-transform:uppercase;letter-spacing:-.035em}
+.tabs{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:18px;font-size:clamp(17px,1.4vw,21px)}
+.tabs a{color:var(--grey)}.tabs a:hover,.tabs a.on{color:var(--ink)}
+.c-text{max-width:56ch;margin-top:14px;opacity:.75}
+.c-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));grid-auto-flow:dense;gap:8px;padding:1.5vw 3vw 3vw}
+.c-grid .m{overflow:hidden}
+.c-grid .m img{aspect-ratio:1;object-fit:cover;transition:transform .4s}
+.c-grid .m:hover img{transform:scale(1.04)}
+.c-grid .m:nth-child(7n+1){grid-column:span 2;grid-row:span 2}
+.car{position:relative;padding:1.5vw 0 1vw}
+.car-track{position:relative;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 3vw;scrollbar-width:none;scroll-behavior:smooth}
+.car-track::-webkit-scrollbar{display:none}
+.slide{flex:none;scroll-snap-align:center}
+.slide .m img{height:min(56vh,540px);width:auto;max-width:none}
+.slide .cap{display:block;margin-top:8px}
+.car-btn{position:absolute;top:45%;z-index:3;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;font-size:20px}
+.car-prev{left:1.2vw}.car-next{right:1.2vw}
+.car-thumbs{display:flex;gap:6px;padding:10px 3vw 3vw;overflow-x:auto}
+.car-thumbs button{flex:none;opacity:.4;transition:opacity .2s}
+.car-thumbs button:hover,.car-thumbs button.on{opacity:1}
+.car-thumbs img{width:56px;height:56px;object-fit:cover}
+
+/* ===== АНИМАЦИЯ ===== */
+.projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:2.4vw;padding:1vw 3vw 3vw}
+.proj-card .m{border-radius:14px;overflow:hidden;transition:transform .2s}
+.proj-card:hover .m{transform:translateY(-6px) rotate(-1deg)}
+.proj-card .m img{aspect-ratio:4/3;object-fit:cover}
+.proj-card .n{font-size:12px;color:var(--acc)}
+.proj-card h2{font-size:clamp(20px,1.8vw,28px);margin:12px 0 4px}
+.proj-card .meta,.proj-card small{opacity:.6;display:block}
+.page-project .proj-head .text{max-width:56ch;margin-top:14px;opacity:.75}
+.works{columns:3 300px;column-gap:14px;padding:1vw 3vw 3vw}
+.works .m{break-inside:avoid;margin-bottom:14px;border-radius:14px;overflow:hidden;transition:transform .2s}
+.works .m:hover{transform:translateY(-6px) rotate(-1deg)}
+
+/* обо мне */
+.about{min-height:calc(100vh - 140px);align-content:center;padding:7vw 3vw 6vw;display:grid;grid-template-columns:1.4fr 1fr;gap:3vw 6vw;align-items:end}
+.about h1{font-size:clamp(34px,4.6vw,68px);text-transform:uppercase;grid-column:1/-1;margin-left:.06em}
+.about li{padding:2px 0;font-size:clamp(16px,1.3vw,19px)}
+.about .bio{font-size:clamp(18px,1.7vw,24px);line-height:1.45}
+.about .cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.about .cols>div:last-child{grid-column:1/-1}
+.about h3{font-size:12px;text-transform:uppercase;color:var(--grey);margin-bottom:8px}
+.about a:hover{color:var(--acc)}
+.cv{display:inline-block;margin-top:14px;background:var(--ink);color:#fff;padding:9px 16px;border-radius:20px;font-size:13px}
+
+/* просмотр работы: шрифт сайта */
+.lb-info h3{font:500 22px/1.15 'Inter Tight'}
+
+/* ===== микс шрифтов во всех разделах =====
+   «Hand»: латиница — Rock Salt (выбор художницы), кириллица — Amatic SC (в Rock Salt нет русских букв). */
+@font-face{font-family:'Hand';src:url(shared/fonts/f202.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F;font-display:swap}
+@font-face{font-family:'Hand';src:url(shared/fonts/f102.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;size-adjust:155%;font-display:swap}
+:root{--white:#eceff3;--chalk:#e8ebef;--grey:#8f949b}
+.hand,.hand-t{font-family:'Hand','Neucha',cursive;font-weight:400;letter-spacing:0;line-height:1.25}
+.ph-head{padding:4vw 3vw 2.4vw}
+.ph-head .lbl{color:var(--grey)}
+.ph-head .back{display:block;width:max-content;margin-bottom:22px}
+.ph-head .back:hover{color:var(--acc)}
+.hand-t{font-size:clamp(40px,5vw,80px);transform:rotate(-2deg);transform-origin:left bottom;margin:20px 0 10px -.04em}
+.ph-head h1{font-size:clamp(22px,2.6vw,40px);text-transform:uppercase;letter-spacing:-.035em;line-height:1;max-width:30ch}
+.ph-head .sm{margin-top:12px;color:var(--grey)}
+.ph-head .tabs{margin-top:22px}
+.proj-text{max-width:60ch;padding:0 3vw 2vw;opacity:.8}
+.reel h2,.proj-card h2,.pk h3{font-family:'Hand',cursive;font-weight:400;text-transform:none;letter-spacing:0;line-height:1.25}
+.reel h2{font-size:clamp(28px,3.6vw,56px)}
+.proj-card h2{font-size:clamp(22px,2vw,32px)}
+.pk h3{font-size:22px}
+.next-proj{font-family:'Hand',cursive;font-weight:400;text-transform:none;letter-spacing:0;font-size:clamp(26px,3vw,46px)}
+.sp-a .txt h2{font-size:clamp(38px,4.4vw,72px)}
+.sp-c .note{font-size:clamp(28px,3.6vw,60px)}
+.ab-head{grid-column:1/-1}
+.ab-head .lbl{color:var(--grey)}
+
+/* ===== Раунд 4 (правки художницы) ===== */
+/* фон: тёплый «кинобелый», три оттенка на выбор в панели прототипа — все без желтизны */
+:root{--grey:#93908a;--chalk:#ecebe7}
+body.bg-1{--white:#f7f6f3}
+body.bg-2{--white:#f2f0eb}
+body.bg-3{--white:#ebe8e1}
+body[data-section=film]{--bg:var(--night)}
+
+/* шапка: на главной меню по центру; на остальных справа, а слева — подпись-ссылка на главную */
+.site-head{align-items:center;font-size:15px}
+.home-btn{font-family:'Hand',cursive;font-size:22px;line-height:1.4;transform:rotate(-3deg);transform-origin:left}
+.home-btn:hover{color:var(--acc)}
+.site-head.is-home{justify-content:center}
+.site-head.is-home .home-btn{display:none}
+.site-head.is-home nav{justify-content:center}
+
+/* главная */
+.collage .p2::after{display:none} /* скотч убран */
+.intro h1{font-weight:400}        /* буквы тоньше */
+body.note-b .collage .note{font-size:clamp(50px,5.6vw,92px);transform:rotate(-3deg);top:-30%;right:-1%;z-index:3}
+
+/* концепт-арт: сетка как в её примере — 2 колонки, плотно, линия под шапкой */
+.c-rule{height:1px;background:var(--fg);margin:0 3vw}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:5px;max-width:1180px;margin:0 auto;padding:3vw 3vw 5vw}
+.cg a{position:relative;display:block;overflow:hidden}
+.cg img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .5s}
+.cg a:hover img{transform:scale(1.03)}
+.pn{position:absolute;right:14px;bottom:10px;font-family:'Hand',cursive;font-size:clamp(17px,1.7vw,26px);line-height:1.3;color:#fff;text-shadow:0 2px 12px #000c;pointer-events:none}
+.cg .pn{opacity:0;transition:opacity .3s}.cg a:hover .pn{opacity:1}
+/* карусель на чёрной полосе, на каждом арте — название проекта */
+.car{background:var(--night);color:var(--chalk);padding:3vw 0 0;margin-top:1vw}
+.car .car-btn{background:#fff;color:#111;top:40%}
+.slide{position:relative}
+.car .car-thumbs{padding:14px 3vw 3vw}
+/* страница проекта концепт-арта: крупное название, главный арт, ниже лента набросков */
+.cp-head{padding:3vw 3vw 1vw;text-align:center}
+.cp-head .back{display:block;width:max-content;text-align:left;margin-bottom:10px}
+.cp-head .back:hover{color:var(--acc)}
+.cp-title{font-family:'Hand',cursive;font-size:clamp(46px,7vw,112px);line-height:1.25}
+.cp-head .sm{color:var(--grey)}
+.cp{max-width:1000px;margin:0 auto;padding:2vw 3vw 3vw;display:flex;flex-direction:column;gap:3vw}
+.cp-text{max-width:60ch;margin:0 auto;text-align:center;opacity:.8}
+.cp-sk{display:grid;grid-template-columns:1fr 1fr;gap:3vw;align-items:start}
+.cp-sk .m:nth-child(3n){grid-column:1/-1;width:70%;margin:0 auto}
+.cp-sk .m{box-shadow:0 8px 28px #0000001c}
+
+/* просмотр работы: без программ; наброски — миниатюрами в панели или лентой под артом */
+.i-tools{display:none}
+body.sk-below .lb-sk{display:none}
+body.sk-below .lb.has-sk .lb-stage{flex-direction:column;align-items:center;gap:18px;overflow-y:auto;max-height:calc(100vh - 112px);scrollbar-width:thin}
+body.sk-below .lb.has-sk .lb-stage>.m img{max-height:calc(100vh - 230px)}
+body.sk-below .lb-below{display:flex;flex-direction:column;align-items:center;gap:18px}
+body.sk-below .lb-below .m img{max-height:none;max-width:min(100%,720px);height:auto}
+
+/* обо мне: текст поднят влево-вверх, «About» справа, ниже краткое резюме и контакты значками */
+.about{grid-template-columns:1.15fr 1fr;align-items:start;align-content:start;padding:6vw 3vw 6vw;gap:4vw 7vw}
+.ab-left{padding-top:2.4vw}
+.ab-left .bio{font-size:clamp(20px,2vw,30px);line-height:1.35;margin-top:14px}
+.ab-right .lbl{color:var(--grey)}
+.ab-right .hand-t{margin:10px 0 26px}
+.cv-list li{display:grid;grid-template-columns:4em 1fr;gap:12px;border-top:1px solid var(--line);padding:9px 0;font-size:15px}
+.cv-list li:last-child{border-bottom:1px solid var(--line)}
+.icons{display:flex;gap:10px;margin-top:30px}
+.icons a{width:46px;height:46px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;transition:background .2s,color .2s}
+.icons a:hover{background:var(--ink);color:var(--white)}
+.icons svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ab-right .cv{margin-top:22px}
+
+/* панель прототипа */
+.proto{position:fixed;left:10px;bottom:10px;z-index:90;background:#ffd400;color:#000;font:12px 'IBM Plex Mono';padding:8px 10px;border-radius:12px;box-shadow:0 2px 10px #0004;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;max-width:calc(100vw - 190px)}
+.proto span{display:flex;gap:5px;align-items:center}
+.proto button{border:1px solid #000;padding:2px 8px;border-radius:10px}
+.proto button.on{background:#000;color:#ffd400}
+
+@media (max-width:760px){
+  .site-head{flex-direction:column;gap:10px}
+  .site-head.is-home{align-items:center}
+  .hero{grid-template-columns:1fr;grid-template-rows:auto;row-gap:28px;min-height:0;padding-bottom:8vw}
+  .intro,.collage{grid-column:1;grid-row:auto}
+  .collage{height:70vw;margin-top:40px}
+  .pk{width:62vw}
+  .reel .m{aspect-ratio:4/3}.reel-t{flex-direction:column;align-items:start;gap:6px}.reel .up{text-align:left}
+  .sp,.sp-c{grid-template-columns:1fr;aspect-ratio:auto}.sp::before{display:none}
+  .pg{padding:20px 20px 40px}.full .m img{aspect-ratio:4/3}
+  .sp-a .txt p{columns:1}.sp-b .pg:nth-child(2) .m{width:100%}
+  .cg{grid-template-columns:1fr}.cg .pn{opacity:1}
+  .cp-sk{grid-template-columns:1fr}.cp-sk .m:nth-child(3n){width:100%}
+  .slide .m img{height:48vh}.car-btn{display:none}
+  .about{grid-template-columns:1fr}.ab-left{padding-top:0}
+  .proto{left:10px;right:10px;bottom:52px;max-width:none}
+}
+
+/* ===== Раунд 5 (правки из PDF) ===== */
+body{--white:#f7f6f3}
+/* меню: пункты дальше друг от друга; на главной — ещё шире */
+.site-head nav{gap:clamp(22px,2.6vw,44px)}
+.site-head.is-home nav{gap:clamp(30px,5.5vw,96px)}
+/* подвал: слева телефон, справа email */
+.site-foot{font-size:13px;align-items:center}
+.site-foot b{font-weight:500}
+
+/* главная: блок с именем выше, имя рукописным шрифтом */
+.hero{min-height:min(60vh,560px);padding-top:3vw;position:relative;z-index:2}
+.intro{grid-row:2/span 2}
+.intro .name{font-family:'Hand',cursive;font-size:clamp(46px,5.6vw,92px);line-height:1.35;transform:rotate(-3deg);margin:0 0 4px}
+.collage{height:min(52vh,470px)}
+.deco{position:absolute;inset:-8% -4% -16% -6%;pointer-events:none}
+.deco svg{width:100%;height:100%;overflow:visible}
+/* рваная бумага: переход светлого к тёмному */
+.torn{display:block;width:100%;height:clamp(70px,9vw,140px);margin:-2px 0 -1px}
+.torn svg{display:block;width:100%;height:100%}
+.home-torn{margin-top:0;position:relative;z-index:1}
+.picks{padding-top:1vw}
+
+main.page{min-height:calc(100vh - 150px)}
+/* разделы без заголовков: сразу работы */
+.page-section .reels{padding-top:2vw}
+.c-rule{margin-top:1vw}
+.cg{max-width:960px;gap:6px}
+/* страница проекта (концепт, анимация) */
+.cp-head .back{font-size:22px;line-height:1}
+.cp-title{font-size:clamp(32px,4vw,62px)}
+.cp-main video,.cp-sk video{width:100%;display:block}
+/* анимация в той же раскладке, что концепт */
+.page-section[data-s=animation] .cg img{filter:none}
+/* проект Art direction: только «Project 01» и название */
+.ph-head .hand-t{margin-bottom:0}
+
+/* просмотр: наброски всегда лентой под артом */
+.lb-sk{display:none}
+.lb.has-sk .lb-stage{flex-direction:column;align-items:center;gap:18px;overflow-y:auto;max-height:calc(100vh - 112px);scrollbar-width:thin}
+.lb.has-sk .lb-stage>.m img{max-height:calc(100vh - 230px)}
+.lb-below{display:flex;flex-direction:column;align-items:center;gap:18px}
+.lb-below .m img{max-height:none;max-width:min(100%,720px);height:auto}
+
+/* обо мне — по её макету */
+.page-about{display:flex;flex-direction:column;min-height:calc(100vh - 80px)}
+.about5{flex:1;display:grid;grid-template-columns:1.5fr 1fr;gap:4vw;padding:4vw 6vw 2vw 8vw;align-items:center}
+.about5 .lbl{color:var(--grey);display:block;margin-left:22%}
+.about5 .hand-t{margin:6px 0 30px 20%;font-size:clamp(48px,6vw,96px)}
+.about5 .bio{font-size:clamp(20px,2.1vw,32px);line-height:1.35;max-width:30ch}
+.about5 .side{display:flex;flex-direction:column;align-items:center;gap:40px;padding-bottom:2vw}
+.about5 .cv{margin:0}
+.about5 .icons{margin:0}
+.about-torn{height:clamp(110px,15vw,220px)}
+
+@media (max-width:760px){
+  .site-head nav,.site-head.is-home nav{gap:14px 20px;justify-content:center}
+  .hero{min-height:0}
+  .intro{grid-row:auto}
+  .deco{inset:0}
+  .about5{grid-template-columns:1fr;padding:10vw 6vw}
+  .about5 .lbl,.about5 .hand-t{margin-left:0}
+  .about5 .side{align-items:flex-start}
+  .proto{bottom:52px}
+}
+
+/* ===== Раунд 6 (правки из PDF, версия 2) ===== */
+/* её почерк: шрифт Kurbmar Hand (fonts-src/). В нём только A–Z и a–z: цифры, знаки и кириллица берутся из запасного «Hand» */
+@font-face{font-family:'KHand';src:url(shared/fonts/kurbmar-hand.woff2) format('woff2');font-display:swap}
+.home-btn,.intro .name,.hand-t,.cp-title,.next-proj,.sp-a .txt h2{font-family:'KHand','Hand',cursive;font-weight:400;letter-spacing:0}
+.home-btn,.intro .name{text-transform:uppercase}  /* как в её макетах: KURBMAR */
+.home-btn{font-size:30px;line-height:1;transform:none}
+.intro .name{font-size:clamp(64px,8vw,132px);line-height:1.05;transform:none;margin:.28em 0 6px}
+.hand-t{font-size:clamp(52px,6.5vw,104px);line-height:1.05;transform:none}
+.about5 .hand-t{font-size:clamp(64px,8vw,124px)}
+.cp-title{font-size:clamp(48px,6vw,96px);line-height:1.1;margin-bottom:.3em}
+.next-proj{font-size:clamp(36px,4vw,62px);line-height:1.1}
+.sp-a .txt h2{font-size:clamp(46px,5.4vw,88px);transform:none}
+/* RU: кириллицы в её шрифте нет, запасной Amatic SC уже увеличен (size-adjust 155%) — кегль меньше */
+html[lang=ru] .about5 .hand-t{font-size:clamp(40px,5vw,78px);margin-top:.35em}
+html[lang=ru] .cp-title,html[lang=ru] .hand-t{font-size:clamp(36px,4.4vw,70px)}
+
+/* «Selected»: «drag →» тем же рукописным шрифтом, что подписи под карточками (Hand: Rock Salt, кириллица — Amatic SC) */
+.picks-head .scrawl{font-family:'Hand',cursive;font-size:22px;letter-spacing:0;line-height:1.25}
+
+/* главная: без рваной бумаги — прямой переход к тёмной ленте */
+.picks{padding-top:4vw}
+
+/* сетка концепт-арта и анимации: название на каждой плитке всегда (тем же шрифтом, что DRAG) */
+.cg .pn{opacity:1}
+
+/* журнал Art direction: подписи поверх разворотов — её почерком, как название проекта */
+.mag .note,.sp-d .txt .hand{font-family:'KHand','Hand',cursive;letter-spacing:0;line-height:1.1}
+.sp-b .note{font-size:clamp(34px,3.6vw,58px)}
+.sp-c .note{font-size:clamp(40px,4.8vw,80px)}
+.sp-d .txt .hand{font-size:clamp(34px,3.8vw,60px)}
+html[lang=ru] .mag .note,html[lang=ru] .sp-d .txt .hand{font-size:clamp(26px,2.8vw,44px)}
+
+/* стрелка «назад» на странице проекта: была 22×22 px, легко промахнуться — область клика больше */
+.cp-head .back{font-size:30px;padding:12px 28px 12px 0;margin:-12px 0 -2px}
+/* карусель: кнопка гаснет, когда листать в эту сторону некуда */
+.car-btn:disabled{opacity:.25;cursor:default}
+
+/* подвал: только email */
+.site-foot{justify-content:space-between;padding-bottom:90px} /* снизу место под жёлтые кнопки прототипа */
+.site-foot .mail{font-size:14px}
+</style>
+<link rel="stylesheet" href="shared/round7.css">
+<style>
+/* ===== Вариант A «Одна рука»: раунд 6 + единая система шрифтов + рукодельные мелочи ===== */
+/* меню: рисованная волна под пунктом при наведении и на активном */
+.site-head nav a:not(.lang){position:relative}
+.site-head nav a:not(.lang)::after{content:'';position:absolute;left:-2px;right:-2px;bottom:-8px;height:7px;background:currentColor;opacity:0;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 7'%3E%3Cpath d='M0 4 Q4.5 0 9 4 T18 4' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x center/18px 7px;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 7'%3E%3Cpath d='M0 4 Q4.5 0 9 4 T18 4' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x center/18px 7px;transition:opacity .2s}
+.site-head nav a:not(.lang):hover::after,.site-head nav a.on::after{opacity:.85}
+.picks-head h2::after{content:'';display:block;width:62%;height:7px;margin-top:8px;background:currentColor;opacity:.7;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 7'%3E%3Cpath d='M0 4 Q4.5 0 9 4 T18 4' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x left/18px 7px;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 7'%3E%3Cpath d='M0 4 Q4.5 0 9 4 T18 4' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x left/18px 7px}
+/* заголовки «пританцовывают» при наведении */
+@keyframes wig{0%,100%{transform:rotate(0)}25%{transform:rotate(-1.6deg)}75%{transform:rotate(1.6deg)}}
+.home-btn:hover,.pk:hover h3,.cg a:hover .pn,.next-proj:hover,.reel:hover h2{animation:wig .5s ease-in-out 2}
+/* карточки «Selected» — как приколотые отпечатки: чуть наклонены, при наведении выпрямляются */
+.pk .m{transition:transform .25s}
+.pk:nth-child(odd) .m{transform:rotate(-1.3deg)}.pk:nth-child(even) .m{transform:rotate(1deg)}
+.pk:hover .m{transform:rotate(0) scale(1.02)}
+.cg a{transition:transform .25s}.cg a:hover{transform:rotate(-.6deg);z-index:2}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body class="sk-below"><div id="app"></div><a class="proto-back" href="index.html">← все варианты</a>
+<div class="proto">
+  <span><b>Концепт/анимация</b><button data-cfg="view:grid">Сетка</button><button data-cfg="view:carousel">Карусель</button></span></div>
+<script src="shared/data.js"></script>
+<script>
+/* Данные (как в раунде 4) */
+(function () {
+  const S = window.SITE, PH = window.PH;
+  S.sections[0].title = { en: 'Art direction', ru: 'Art direction' };
+  const C = [
+    ['night-opera', 'Night Opera', 'Ночная опера', 2025, 'Key art · characters', 'Ключевой арт · персонажи'],
+    ['red-hair', 'Red Hair', 'Рыжая', 2025, 'Character design', 'Дизайн персонажей'],
+    ['jungle-town', 'Jungle Town', 'Город джунглей', 2024, 'Environment · key art', 'Окружение · ключевой арт'],
+    ['school-days', 'School Days', 'Школьные дни', 2024, 'Characters · scene', 'Персонажи · сцена'],
+    ['puppet', 'Puppet Theatre', 'Кукольный театр', 2024, 'Key art', 'Ключевой арт'],
+    ['river-spirit', 'River Spirit', 'Дух реки', 2023, 'Environment · creature', 'Окружение · существо'],
+    ['drowned-city', 'Drowned City', 'Затонувший город', 2023, 'Environment concepts', 'Концепты окружения'],
+    ['wanderers', 'Wanderers', 'Странники', 2023, 'Character sheets', 'Листы персонажей']
+  ];
+  const SK = [[1200, 1500], [1000, 1000], [1500, 1000], [1100, 1400]];
+  const TXT = { en: 'A few lines about the piece: the task, the idea, what was important here. This block appears only if it is filled in.',
+                ru: 'Пара строк о работе: задача, идея, что здесь было важно. Этот блок появляется, только если он заполнен.' };
+  S.sections[1].projects = C.map(([id, en, ru, year, ren, rru], i) => {
+    const seed = 101 + i * 7, title = { en, ru };
+    const sketches = Array.from({ length: 2 + (i % 3) }, (_, j) => {
+      const [w, h] = SK[(i + j) % SK.length];
+      return { type: 'image', src: PH(seed * 13 + j, w, h, 'sketch'), w, h, caption: { en: `Sketch ${j + 1}`, ru: `Набросок ${j + 1}` } };
+    });
+    const cover = { type: 'image', src: PH(seed, 1600, 900, 'color'), w: 1600, h: 900, caption: title, info: { title, year, text: TXT }, sketches };
+    return { id, title, year, role: { en: ren, ru: rru }, cover, works: [cover, ...sketches], text: TXT };
+  });
+})();
+
+(function () {
+  const q = new URLSearchParams(location.search);
+  // настройки прототипа: сетка/карусель (концепт и анимация), что справа на главной
+  const DEF = { view: 'grid' };
+  const cfg = {};
+  Object.keys(DEF).forEach(k => { cfg[k] = q.get(k) || localStorage.getItem('r6' + k) || DEF[k]; });
+  const applyCfg = () => document.querySelectorAll('[data-cfg]').forEach(b => { const [k, v] = b.dataset.cfg.split(':'); b.classList.toggle('on', cfg[k] === v); });
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-cfg]');
+    if (!b) return;
+    const [k, v] = b.dataset.cfg.split(':');
+    cfg[k] = v; localStorage.setItem('r6' + k, v); applyCfg();
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+  });
+  document.addEventListener('DOMContentLoaded', applyCfg);
+
+  const ru = () => APP.lang === 'ru';
+  const L = (en, r) => (ru() ? r : en);
+  const img = w => `<img src="${w.src || w.poster}" alt="">`;
+  const rng = seed => { let s = seed; return () => ((s = (s * 9301 + 49297) % 233280) / 233280); };
+
+  // ---------- декор, нарисованный кодом (заглушки, пока художница не пришлёт свои сканы) ----------
+  // Рваная бумага: pts — линия разрыва [x,y] в долях ширины/высоты; ниже линии — тёмное, над ней — белая волокнистая кромка.
+  let uid = 0;
+  function torn(pts, seed, cls = '') {
+    const W = 1440, H = 200, r = rng(seed), id = 't' + (++uid);
+    const yAt = x => { for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; if (x <= x1) return y0 + (y1 - y0) * (x - x0) / (x1 - x0 || 1); } return pts[pts.length - 1][1]; };
+    let edge = [], fringe = [], drift = 0;
+    // по её образцу: тёмный край «горами» с мелкими зубцами, над ним серая полоса изнанки бумаги своей формы
+    let gdrift = 0;
+    for (let x = -24; x <= W + 24; x += 4) {   // за края viewBox: фильтр смещения не оставит щель у края
+      drift = drift * 0.92 + (r() - 0.5) * 7;
+      gdrift = gdrift * 0.9 + (r() - 0.5) * 5;
+      const y = yAt(x / W) * H + drift + (r() - 0.5) * 3 + (r() < 0.06 ? (r() - 0.5) * 12 : 0);
+      edge.push(`${x},${y.toFixed(1)}`);
+      fringe.push(`${x},${(y - 14 - Math.abs(gdrift) * 2.2 - r() * 4).toFixed(1)}`);
+    }
+    return `<div class="torn ${cls}"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">
+      <filter id="${id}f" x="-5%" y="-30%" width="110%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".9 .05" numOctaves="2" seed="${seed}"/>
+        <feDisplacementMap in="SourceGraphic" scale="9" yChannelSelector="R"/><feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity=".25"/></filter>
+      <filter id="${id}g"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="${seed + 1}"/><feColorMatrix type="saturate" values="0"/>
+        <feComponentTransfer><feFuncA type="table" tableValues="0 .07"/></feComponentTransfer><feComposite in2="SourceGraphic" operator="in"/></filter>
+      <path d="M-24,${H + 20} L${fringe.join(' L')} L${W + 24},${H + 20} Z" fill="#e1e1de" filter="url(#${id}f)"/>
+      <path d="M-24,${H + 20} L${edge.join(' L')} L${W + 24},${H + 20} Z" fill="#121212" filter="url(#${id}f)"/>
+      <path d="M-24,${H + 20} L${edge.join(' L')} L${W + 24},${H + 20} Z" fill="#fff" filter="url(#${id}g)"/></svg></div>`;
+  }
+  // Сухая кисть: пучок тонких «волосков» вдоль одной линии, у каждого свои разрывы (dasharray) — как следы щетины
+  const smooth = pts => {   // плавная кривая через точки (Catmull-Rom → кубические Безье)
+    let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+      const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6], c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+      d += ` C${c1.map(v => v.toFixed(1)).join(' ')} ${c2.map(v => v.toFixed(1)).join(' ')} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+    }
+    return d;
+  };
+  function bristles(pts, width, color, seed, n = 26) {
+    const r = rng(seed), d = smooth(pts);
+    // направление «поперёк» мазка — по первому и последнему пункту
+    const dx = pts[pts.length - 1][0] - pts[0][0], dy = pts[pts.length - 1][1] - pts[0][1], len = Math.hypot(dx, dy) || 1;
+    const nx = -dy / len, ny = dx / len;
+    let out = '';
+    for (let i = 0; i < n; i++) {
+      const o = (i / (n - 1) - 0.5) * width + (r() - 0.5) * 4;
+      const edge = Math.abs(i / (n - 1) - 0.5) * 2;           // ближе к краю мазка — суше: больше разрывов
+      const dash = Array.from({ length: 6 }, () => `${(40 + r() * 260 * (1 - edge * 0.7)).toFixed(0)} ${(r() * 60 * (0.3 + edge)).toFixed(0)}`).join(' ');
+      out += `<path d="${d}" transform="translate(${(nx * o).toFixed(1)} ${(ny * o).toFixed(1)})" stroke="${color}" stroke-width="${(2 + r() * 6).toFixed(1)}" stroke-dasharray="${dash}" stroke-dashoffset="${(r() * 200).toFixed(0)}" opacity="${(0.45 + r() * 0.5).toFixed(2)}"/>`;
+    }
+    return out;
+  }
+  const rough = (id, seed) => `<filter id="${id}"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="${seed}"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>`;
+  function decoStroke() {
+    return `<div class="deco"><svg viewBox="0 0 600 600" aria-hidden="true">${rough('dry1', 4)}
+      <g fill="none" stroke-linecap="round" filter="url(#dry1)">
+        ${bristles([[430, 30], [360, 140], [280, 280], [215, 410]], 95, '#6b6b6b', 3)}
+        ${bristles([[200, 400], [330, 370], [460, 335], [570, 300]], 90, '#6b6b6b', 5)}
+        ${bristles([[490, 110], [470, 260], [440, 420], [400, 640]], 100, '#6b6b6b', 8)}</g></svg></div>`;
+  }
+  function decoScribble() {
+    const r = rng(17); let d = '';
+    for (let i = 0; i < 9; i++) {
+      const cx = 200 + r() * 280, cy = 160 + r() * 320, rx = 90 + r() * 200, ry = 30 + r() * 120, a = r() * Math.PI;
+      const p = t => [cx + rx * Math.cos(t) * Math.cos(a) - ry * Math.sin(t) * Math.sin(a), cy + rx * Math.cos(t) * Math.sin(a) + ry * Math.sin(t) * Math.cos(a)];
+      const t0 = r() * 6, pts = Array.from({ length: 6 + Math.floor(r() * 5) }, (_, k) => p(t0 + k * (0.9 + r() * 0.5)));
+      d += bristles(pts, 6 + r() * 22, '#111', 40 + i, 5);
+    }
+    return `<div class="deco"><svg viewBox="0 0 600 600" aria-hidden="true">${rough('dry3', 9)}
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#dry3)">${d}</g></svg></div>`;
+  }
+
+  // ---------- журнал (Art direction) ----------
+  function magazine(r) {
+    const { t, media, num } = APP, p = r.proj, ws = p.works;
+    let i = 1, page = 1, k = 0;
+    const fig = j => (j < ws.length ? media(ws[j], j) : '');
+    const folio = () => `<span class="folio">${String(page++).padStart(2, '0')}</span>`;
+    const out = [`<div class="sp sp-a"><div class="pg full">${fig(0)}${folio()}</div>
+      <div class="pg txt"><span class="up">${p.year} · ${t(p.role)}</span><h2 class="hand">${t(p.title)}</h2><p>${t(p.text)} ${t(p.text)}</p>${folio()}</div></div>`];
+    const order = ['b', 'c', 'd'];
+    while (i < ws.length) {
+      const type = order[k++ % order.length], left = ws.length - i;
+      if (type === 'b' && left >= 2) {
+        out.push(`<div class="sp sp-b"><div class="pg">${fig(i)}${folio()}</div><div class="pg">${fig(i + 1)}<p class="note hand">${t(ws[i + 1].caption)} →</p>${folio()}</div></div>`); i += 2;
+      } else if (type === 'd' && left >= 3) {
+        out.push(`<div class="sp sp-d"><div class="pg"><div class="sheet">${fig(i)}${fig(i + 1)}${fig(i + 2)}</div>${folio()}</div>
+          <div class="pg txt"><p class="hand">${L('from the set', 'с площадки')}</p><ul>${[i, i + 1, i + 2].map(j => `<li>${num(j)} — ${t(ws[j].caption)}</li>`).join('')}</ul>${folio()}</div></div>`); i += 3;
+      } else {
+        out.push(`<div class="sp sp-c">${fig(i)}<p class="note hand">${t(ws[i].caption)}</p></div>`); i += 1;
+      }
+    }
+    return out.join('');
+  }
+
+  // ---------- концепт-арт и анимация: одна раскладка ----------
+  function gallery(r) {
+    const { t, media } = APP, s = r.sec, a = r.proj;
+    if (a) {
+      // страница проекта: стрелка назад, название, главная работа, ниже лента остальных; в просмотре — только картинка (без панели)
+      r.list = a.works.map(w => Object.assign({}, w, { info: null, sketches: null }));
+      return `<section class="cp-head"><a class="back" href="#/${s.id}" aria-label="${L('Back', 'Назад')}">←</a><p class="cp-title">${t(a.title)}</p><p class="up sm">${a.year} · ${t(a.role)}</p></section>
+        <section class="cp"><div class="cp-main">${media(a.works[0], 0)}</div><p class="cp-text">${t(a.text)}</p>
+        <div class="cp-sk">${a.works.slice(1).map((w, i) => media(w, i + 1)).join('')}</div></section>${APP.D.nextProject(r)}`;
+    }
+    if (cfg.view === 'carousel') {
+      // карусель: клик открывает просмотр с описанием, наброски — лентой под артом
+      r.list = s.projects.map(p => p.cover);
+      return `<section class="car"><button class="car-btn car-prev" data-car="-1">←</button>
+        <div class="car-track">${s.projects.map((p, i) => `<div class="slide" id="sl${i}">${media(p.cover, i)}<span class="pn">${t(p.title)}</span></div>`).join('')}</div>
+        <button class="car-btn car-next" data-car="1">→</button>
+        <div class="car-thumbs">${s.projects.map((p, i) => `<button data-to="${i}">${img(p.cover)}</button>`).join('')}</div></section>`;
+    }
+    return `<div class="c-rule"></div><section class="cg">${s.projects.map(p => `<a href="#/${s.id}/${p.id}">${img(p.cover)}<span class="pn">${t(p.title)}</span></a>`).join('')}</section>`;
+  }
+
+  const ICON = {
+    Email: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>',
+    Instagram: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg>',
+    ArtStation: '<svg viewBox="0 0 24 24"><path d="M3 16.5h10l1.8 3H5z"/><path d="M9.5 4.5h4.5l7 12-2.3 3.5z"/></svg>',
+    Telegram: '<svg viewBox="0 0 24 24"><path d="M21 4L3 11.2l6.2 2.2L11.5 20l3.3-4.3 4.7 3.6z"/><path d="M9.2 13.4L21 4"/></svg>'
+  };
+
+  window.VARIANT = {
+    header: r => {
+      const { S, t, ui, langBtn } = APP;
+      return `<header class="site-head${r.page === 'home' ? ' is-home' : ''}"><a class="home-btn" href="#/" title="${L('Home', 'На главную')}">${S.artist.name}</a>
+        <nav>${S.sections.map(s => `<a href="#/${s.id}" class="${r.sec && r.sec.id === s.id ? 'on' : ''}">${t(s.title)}</a>`).join('')}
+        <a href="#/about" class="${r.page === 'about' ? 'on' : ''}">${ui('about')}</a>${langBtn()}</nav></header>`;
+    },
+    footer: () => {
+      // по правкам: в подвале только email (справа), слева пусто
+      const mail = APP.S.artist.contacts[0];
+      return `<footer class="site-foot"><span></span><a class="mail" href="${mail.href}">${mail.value}</a></footer>`;
+    },
+
+    about: () => {
+      const { S, t, ui, esc } = APP;
+      return `<section class="about5">
+        <div><span class="up lbl">${L("Hello, it's me", 'Привет, это я')}</span><p class="hand-t">${ui('about')}</p><p class="bio">${t(S.artist.bio)}</p></div>
+        <div class="side"><a class="cv" href="${S.artist.cv}">${ui('cv')} ↓</a>
+          <div class="icons">${S.artist.contacts.map(c => `<a href="${c.href}" title="${c.label}: ${esc(c.value)}" aria-label="${c.label}">${ICON[c.label] || c.label[0]}</a>`).join('')}</div></div>
+      </section>`;  // рваная бумага убрана по правкам
+    },
+
+    home: () => {
+      const { S, t } = APP;
+      const picks = S.sections.flatMap(s => s.projects.slice(0, 3).map(p => ({ s, p })));
+      // по правкам раунда 6: справа пусто, чистый лист
+      return `<section class="hero">
+        <div class="intro"><span class="up">${L("Hello, I'm", 'Привет, я')}</span>
+          <p class="name">${S.artist.name}</p>
+          <h1>${L('Artist for film, concept art & animation,', 'Художница кино, концепт-арта и анимации,')}</h1>
+          <p class="up">${L('Open for projects worldwide', 'Открыта для проектов по всему миру')}</p></div>
+      </section>
+      <section class="picks"><div class="picks-head"><h2>${L('Selected', 'Избранное')}</h2><span class="scrawl">${L('drag →', 'листай →')}</span></div>
+        <div class="picks-row">${picks.map(({ s, p }) => `<a class="pk" href="#/${s.id}/${p.id}"><span class="up">${t(s.title)} (${p.year})</span>${APP.media(p.cover)}<h3>${t(p.title)}</h3></a>`).join('')}</div></section>`;
+    },
+    section: r => {
+      const { t, media, num } = APP;
+      if (r.sec.id !== 'film') return gallery(r);
+      // Art direction: без заголовка, сразу кадры; на кадре — год и роль (без числа работ)
+      return `<section class="reels">${r.sec.projects.map((p, i) => `<a class="reel" href="#/${r.sec.id}/${p.id}">${media(p.cover)}
+          <span class="num up">${num(i)}</span><div class="reel-t"><h2>${t(p.title)}</h2>
+          <span class="up">${p.year}<br>${t(p.role)}</span></div></a>`).join('')}</section>`;
+    },
+    project: r => {
+      const { t } = APP, p = r.proj;
+      if (r.sec.id !== 'film') return gallery(r);
+      // журнал: «Project 01» + название; роль и год уже есть на первом развороте
+      return `<section class="ph-head"><span class="up lbl">${L('Project', 'Проект')} ${String(r.sec.projects.indexOf(p) + 1).padStart(2, '0')}</span><p class="hand-t">${t(p.title)}</p></section>
+        <section class="mag">${magazine(r)}</section>${APP.D.nextProject(r)}`;
+    },
+    after: () => {
+      const track = document.querySelector('.car-track');
+      if (!track) return;
+      document.querySelectorAll('[data-car]').forEach(b => b.addEventListener('click', () => track.scrollBy({ left: +b.dataset.car * track.clientWidth * 0.7 })));
+      const thumbs = [...document.querySelectorAll('[data-to]')];
+      thumbs.forEach(b => b.addEventListener('click', () => {
+        const s = document.getElementById('sl' + b.dataset.to);
+        track.scrollTo({ left: s.offsetLeft - (track.clientWidth - s.offsetWidth) / 2 });
+      }));
+      const prev = document.querySelector('.car-prev'), next = document.querySelector('.car-next');
+      const edges = () => {
+        prev.disabled = track.scrollLeft < 4;
+        next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+      };
+      track.addEventListener('scroll', () => {
+        const mid = track.scrollLeft + track.clientWidth / 2;
+        let best = 0, d = Infinity;
+        track.querySelectorAll('.slide').forEach((s, i) => { const dd = Math.abs(s.offsetLeft + s.offsetWidth / 2 - mid); if (dd < d) { d = dd; best = i; } });
+        thumbs.forEach((b, i) => b.classList.toggle('on', i === best));
+        edges();
+      }, { passive: true });
+      thumbs[0] && thumbs[0].classList.add('on');
+      edges();
+      track.querySelectorAll('img').forEach(im => im.complete || im.addEventListener('load', edges, { once: true }));
+    }
+  };
+})();
+</script>
+<script src="shared/app.js"></script>
+</body></html>

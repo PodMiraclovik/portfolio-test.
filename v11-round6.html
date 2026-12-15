@@ -579,7 +579,7 @@ html[lang=ru] .mag .note,html[lang=ru] .sp-d .txt .hand{font-size:clamp(26px,2.8
         <div><span class="up lbl">${L("Hello, it's me", 'Привет, это я')}</span><p class="hand-t">${ui('about')}</p><p class="bio">${t(S.artist.bio)}</p></div>
         <div class="side"><a class="cv" href="${S.artist.cv}">${ui('cv')} ↓</a>
           <div class="icons">${S.artist.contacts.map(c => `<a href="${c.href}" title="${c.label}: ${esc(c.value)}" aria-label="${c.label}">${ICON[c.label] || c.label[0]}</a>`).join('')}</div></div>
-      </section>${torn([[0, .1], [.55, 1], [1, 1]], 31, 'about-torn')}`;
+      </section>`;  // рваная бумага убрана по правкам
     },
 
     home: () => {
