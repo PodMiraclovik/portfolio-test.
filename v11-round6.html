@@ -361,8 +361,13 @@ main.page{min-height:calc(100vh - 150px)}
 html[lang=ru] .about5 .hand-t{font-size:clamp(40px,5vw,78px);margin-top:.35em}
 html[lang=ru] .cp-title,html[lang=ru] .hand-t{font-size:clamp(36px,4.4vw,70px)}
 
-/* «Selected»: подписи под карточками — шрифтом кнопки DRAG (Amatic SC) */
-.pk h3{font-family:'Amatic SC',cursive;font-weight:400;font-size:clamp(28px,2.4vw,38px);letter-spacing:.03em;line-height:1.1}
+/* «Selected»: «drag →» тем же рукописным шрифтом, что подписи под карточками (Hand: Rock Salt, кириллица — Amatic SC) */
+.picks-head .scrawl{font-family:'Hand',cursive;font-size:22px;letter-spacing:0;line-height:1.25}
+
+/* стрелка «назад» на странице проекта: была 22×22 px, легко промахнуться — область клика больше */
+.cp-head .back{font-size:30px;padding:12px 28px 12px 0;margin:-12px 0 -2px}
+/* карусель: кнопка гаснет, когда листать в эту сторону некуда */
+.car-btn:disabled{opacity:.25;cursor:default}
 
 /* подвал: только email */
 .site-foot{justify-content:space-between;padding-bottom:90px} /* снизу место под жёлтые кнопки прототипа */
@@ -370,9 +375,7 @@ html[lang=ru] .cp-title,html[lang=ru] .hand-t{font-size:clamp(36px,4.4vw,70px)}
 </style></head>
 <body class="sk-below"><div id="app"></div><a class="proto-back" href="index.html">← все варианты</a>
 <div class="proto">
-  <span><b>Концепт/анимация</b><button data-cfg="view:grid">Сетка</button><button data-cfg="view:carousel">Карусель</button></span>
-  <span><b>Главная справа</b><button data-cfg="deco:1">1 мазок</button><button data-cfg="deco:2">2 коллаж</button><button data-cfg="deco:3">3 каракули</button></span>
-</div>
+  <span><b>Концепт/анимация</b><button data-cfg="view:grid">Сетка</button><button data-cfg="view:carousel">Карусель</button></span></div>
 <script src="shared/data.js"></script>
 <script>
 /* Данные (как в раунде 4) */
@@ -406,7 +409,7 @@ html[lang=ru] .cp-title,html[lang=ru] .hand-t{font-size:clamp(36px,4.4vw,70px)}
 (function () {
   const q = new URLSearchParams(location.search);
   // настройки прототипа: сетка/карусель (концепт и анимация), что справа на главной
-  const DEF = { view: 'grid', deco: '1' };
+  const DEF = { view: 'grid' };
   const cfg = {};
   Object.keys(DEF).forEach(k => { cfg[k] = q.get(k) || localStorage.getItem('r6' + k) || DEF[k]; });
   const applyCfg = () => document.querySelectorAll('[data-cfg]').forEach(b => { const [k, v] = b.dataset.cfg.split(':'); b.classList.toggle('on', cfg[k] === v); });
@@ -552,10 +555,9 @@ html[lang=ru] .cp-title,html[lang=ru] .hand-t{font-size:clamp(36px,4.4vw,70px)}
         <a href="#/about" class="${r.page === 'about' ? 'on' : ''}">${ui('about')}</a>${langBtn()}</nav></header>`;
     },
     footer: () => {
-      // по правкам: в подвале только email
-      const A = APP.S.artist, mail = A.contacts[0];
-      return `<footer class="site-foot"><span>© ${new Date().getFullYear()} <a href="#/">${A.name}</a></span>
-        <a class="mail" href="${mail.href}">${mail.value}</a></footer>`;
+      // по правкам: в подвале только email (справа), слева пусто
+      const mail = APP.S.artist.contacts[0];
+      return `<footer class="site-foot"><span></span><a class="mail" href="${mail.href}">${mail.value}</a></footer>`;
     },
 
     about: () => {
@@ -569,17 +571,13 @@ html[lang=ru] .cp-title,html[lang=ru] .hand-t{font-size:clamp(36px,4.4vw,70px)}
 
     home: () => {
       const { S, t } = APP;
-      const film = S.sections[0].projects, conc = S.sections[1].projects;
       const picks = S.sections.flatMap(s => s.projects.slice(0, 3).map(p => ({ s, p })));
-      const right = cfg.deco === '2'
-        ? `<div class="ph p2">${img(conc[1].cover)}</div><div class="ph p1">${img(film[1].cover)}</div><span class="dot"></span><span class="note hand">${L('new work', 'новые работы')} ↓</span>`
-        : cfg.deco === '3' ? decoScribble() : decoStroke();
+      // по правкам раунда 6: справа пусто, чистый лист
       return `<section class="hero">
         <div class="intro"><span class="up">${L("Hello, I'm", 'Привет, я')}</span>
           <p class="name">${S.artist.name}</p>
           <h1>${L('Artist for film, concept art & animation,', 'Художница кино, концепт-арта и анимации,')}</h1>
           <p class="up">${L('Open for projects worldwide', 'Открыта для проектов по всему миру')}</p></div>
-        <div class="collage">${right}</div>
       </section>${torn([[0, .6], [.45, .38], [.75, .5], [1, .72]], 7, 'home-torn')}
       <section class="picks"><div class="picks-head"><h2>${L('Selected', 'Избранное')}</h2><span class="scrawl">${L('drag →', 'листай →')}</span></div>
         <div class="picks-row">${picks.map(({ s, p }) => `<a class="pk" href="#/${s.id}/${p.id}"><span class="up">${t(s.title)} (${p.year})</span>${APP.media(p.cover)}<h3>${t(p.title)}</h3></a>`).join('')}</div></section>`;
@@ -608,13 +606,21 @@ html[lang=ru] .cp-title,html[lang=ru] .hand-t{font-size:clamp(36px,4.4vw,70px)}
         const s = document.getElementById('sl' + b.dataset.to);
         track.scrollTo({ left: s.offsetLeft - (track.clientWidth - s.offsetWidth) / 2 });
       }));
+      const prev = document.querySelector('.car-prev'), next = document.querySelector('.car-next');
+      const edges = () => {
+        prev.disabled = track.scrollLeft < 4;
+        next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+      };
       track.addEventListener('scroll', () => {
         const mid = track.scrollLeft + track.clientWidth / 2;
         let best = 0, d = Infinity;
         track.querySelectorAll('.slide').forEach((s, i) => { const dd = Math.abs(s.offsetLeft + s.offsetWidth / 2 - mid); if (dd < d) { d = dd; best = i; } });
         thumbs.forEach((b, i) => b.classList.toggle('on', i === best));
+        edges();
       }, { passive: true });
       thumbs[0] && thumbs[0].classList.add('on');
+      edges();
+      track.querySelectorAll('img').forEach(im => im.complete || im.addEventListener('load', edges, { once: true }));
     }
   };
 })();
